@@ -22,7 +22,7 @@
 - **Nano Banana:** nur Skript-Schätzung (28,13 $ gesamt). Fehlt: Stand des Prepaid-Guthabens beim Anbieter.
 - **ElevenLabs:** kein lokaler Kostenstand. Fehlt: Abo-/Zeichenstand aus dem ElevenLabs-Konto.
 
-## Vorschläge aus `team/producer/GESAMT_ARBEITSLISTE_v1.md` (für die ungenutzten Kontingente)
+## Vorschläge aus `team/producer/GESAMT_ARBEITSLISTE_v5.md` (für die ungenutzten Kontingente)
 1. P1-08 (Z. 224) Startbildschirm/Altersabfrage: HUD-v5-Teile durch D2-Teile ersetzen → **Codex**
 2. P2-04 (Z. 240) HUD-v5-Reste nach `_alt` (git mv), Referenzen auf D2 → **Codex** (nach P1-08)
 3. P1-13 (Z. 229) EN-Delta: 80 Zeilen EN = DE prüfen, neue Keys ergänzen → **Codex** (Liste nennt agy, agy ist leer)
