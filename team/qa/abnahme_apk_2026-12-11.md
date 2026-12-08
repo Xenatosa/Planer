@@ -1,6 +1,7 @@
 # Abnahme-Testplan spielbare APK (Fr 11.12.2026)
 
 - **Autor:** Epochen QA · **Stand:** Di 08.12.2026 (Frist 18:00 MEZ) · **Arbeitssprache:** Deutsch
+- **Anpassung:** Di 08.12.2026 nach der Entscheidung von New Bot um 06:52 MEZ (fünf Punkte: APK-Quelle, Soll 18 Fenster, harte Schrift-Schwellen, Beenden-Dialog, NB-17-Fixrunde). Geändert sind nur die betroffenen Stellen.
 - **Prüfgegenstand:** Repo [Xenatosa/epodarien](https://github.com/Xenatosa/epodarien), Branch `ui/d2-basis-spielbar`, Draft-[PR #171](https://github.com/Xenatosa/epodarien/pull/171), geplanter Stand `22b1e30` („P4i: HUD-Seiten nach dem Dorf verteilt aufbauen“, 08.12.2026 06:44 MEZ). Der Plan wurde zuerst gegen `b9b1c46e` gelesen; am 08.12. um 06:44 MEZ kam `22b1e30` dazu, danach habe ich alle Fundstellen neu geprüft (geändert: `GameHud.cs`, `MenuD2Screens.cs`, `GameBootstrap.cs`, `VillageView.cs`, `D2HudCapture.cs`, ein PlayMode-Test). Branch kann bis 11.12. weiterlaufen: Abschnitt 12, L-14.
 - **Rolle:** Das ist ein Testplan. QA gibt keine Abnahme und kein GO; das Ergebnis der Durchführung ist ein ausgefülltes Protokoll (Abschnitt 11). Die Entscheidung liegt bei New Bot und Fabian.
 - **Arbeitsweise bei diesem Plan:** Nur gelesen. Code über `git fetch` in einen eigenen Worktree (`/workspace/wt_qa_apk`, detached), PR-Daten über `gh`. Nichts im Spiel-Repo gepusht, gemergt oder kommentiert. Kein Unity, kein Emulator, kein Gerät: **nichts in diesem Plan wurde auf einem Gerät ausgeführt.** Alle „erwartet“-Angaben stammen aus Code, Daten und GDD und sind bis zur Durchführung Annahmen.
@@ -11,17 +12,17 @@
 
 | # | Punkt | Wirkung auf den Termin Fr 11.12. |
 |---|---|---|
-| V-01 | **Für diesen Branch baut CI keine APK.** `android.yml` baut und lädt `Epodarien-APK` nur auf `main` und `ci/self-hosted-all`. Auf `ui/**` laufen nur EditMode und PlayMode. Der Lauf für `b9b1c46` (Run 47921678974) wurde am 08.12. um 06:44 MEZ abgebrochen (`cancelled`); für den neuen Head `22b1e30` standen um 06:48 MEZ drei Läufe auf „queued/pending“. | Die APK muss lokal auf Araor gebaut werden (`ci/build-apk-local.ps1`) oder der Stand muss regulär nach `ci/self-hosted-all`. Ohne eines von beiden gibt es am 11.12. nichts zu testen. Siehe 2.2. |
+| V-01 | **APK-Quelle entschieden (New Bot, 08.12.2026 06:52 MEZ):** Die APK wird **lokal auf Araor mit `ci/build-apk-local.ps1`** gebaut, wie bei c38 und c42. Das macht die **NB-17-Kette von New Bot**, sobald Araor online ist, **spätestens Do 10.12.2026 abends**. Einen Push auf `ci/self-hosted-all` gibt es nicht. CI baut für `ui/**` ohnehin keine APK (`android.yml`: `Epodarien-APK` nur auf `main` und `ci/self-hosted-all`). | Die APK kommt aus dem lokalen Araor-Build. Vorbedingung und Beleg (APK-Datei, Commit-SHA, Zeitstempel): 2.4 Punkt 8. Siehe 2.2. |
 | V-02 | Letzter **vollständig grüner** Lauf auf dem Branch: `458a74d` (Run 47914460376, success). Danach `4f3433c` und `cef2a0a` abgebrochen, `b9b1c46` abgebrochen, `22b1e30` am 08.12. 06:48 MEZ noch nicht gelaufen. Die Autoren der letzten Commits schreiben selbst, dass Unity dort nicht lief (ENDE_P4F/G/H). | Für den Teststand fehlt ein belegter grüner Unity-Lauf. Vor dem 11.12. verlangen. |
-| V-03 | Die Zahl **20** Fenster gibt es im Code nicht. Erreichbar sind **18** Fenster/Ansichten, dazu 6 vorhandene, aber im Standardbuild nicht erreichbare. Die 20 sind die 20 Capture-Zustände von `D2HudCapture`. | Abschnitt 4.1. |
-| V-04 | **Android-Zurück im Dorf beendet nichts und öffnet keinen Beenden-Dialog.** In der Altersabfrage und im Ladebild wird Zurück gar nicht verarbeitet. | Erwartung „Beenden-Dialog“ ist im Code nicht definiert. Befund (Abschnitt 6). |
-| V-05 | Mindestschrift ≥ 12 sp (= 36 Canvas-px bei 360 dp) ist mit der Typografie im Code nicht erreichbar (Body 32/min 26, Dock-Label 30/34, Auto-Size-Minima 8 bis 20). | Kriterium TX-01 wird voraussichtlich als Befund enden. Schwelle vorher festlegen (Abschnitt 7). |
+| V-03 | **Soll sind 18 Fenster (F01 bis F18)** (Entscheidung New Bot, 08.12.2026 06:52 MEZ). Die 20 aus dem Auftrag sind die 20 Capture-Zustände von `D2HudCapture`, die 13 verschiedene Ansichten zeigen. Das ist eine Erklärung, kein Fehler und keine Lücke. Dazu 6 im Code vorhandene, im Standardbuild nicht erreichbare (N1 bis N6). | Abschnitt 4.1. |
+| V-04 | **Android-Zurück im Dorf: Ein Beenden-Dialog im D2-Stil wird fürs Spielbare gebaut** (Entscheidung New Bot, 08.12.2026 06:52 MEZ). Im gelesenen Stand `22b1e30` gibt es ihn noch nicht: Zurück im Dorf bewirkt nichts. In der Altersabfrage und im Ladebild wird Zurück gar nicht verarbeitet. | Die Erwartung ist jetzt der Dialog (AZ-05). Mit ihm ist der Fall bestanden; fehlt er in der APK, ist das ein Befund (Abschnitt 6). |
+| V-05 | **Harte Schwellen (Entscheidung New Bot, 08.12.2026 06:52 MEZ): Fließtext ≥ 12 sp (36 Canvas-px), kompakte Labels und Auto-Size-Minimum ≥ 10 sp (30 Canvas-px).** Im Code liegen feste Größen ab 12 px und Auto-Size-Minima ab 8 px (Stellen in 7.1). | Alles darunter ist ein Befund, der **vor Freitag** behoben wird (TX-01, TX-10, Abschnitt 7). |
 | V-06 | Es gibt **keine Kampfansicht**: Level 1 wird nach „Start“ in der Aufstellungsvorschau sofort simuliert, danach erscheint das Ergebnisfenster. | „FPS im Kampf“ aus `zielgeraet.md` ist nicht messbar. Siehe 8. |
 | V-07 | Quest-Board öffnet auf dem Tab „Haupt“, die Hauptkette ist aber per `feature_main_quests=false` aus. Die aktive Tutorialquest liegt im Tab „Tutorial“. | Verwirrender erster Eindruck möglich; im Build prüfen (KA-08). |
 
 Vollständige Liste der Auffälligkeiten aus dem Code: Abschnitt 12.
 
-**Testfälle je Bereich (insgesamt 89):** Testumgebung 5, Kernablauf 16, Fenster 19, Dock-Tabs 9, Android-Zurück 20, Texte lesbar 9, Smoke und Stabilität 11. Die Fensterzahl: **18 erreichbare** (F01 bis F18) plus 6 nicht erreichbare (N1 bis N6), nicht 20 (V-03, Abschnitt 4.1).
+**Testfälle je Bereich (insgesamt 93):** Testumgebung 5, Kernablauf 16, Fenster 19, Dock-Tabs 9, Android-Zurück 23, Texte lesbar 10, Smoke und Stabilität 11. Die Fensterzahl: **Soll 18** (F01 bis F18); die 20 Capture-Zustände von `D2HudCapture` sind eine Erklärung, kein Fehler (V-03, Abschnitt 4.1). Dazu 6 im Code vorhandene, nicht erreichbare (N1 bis N6).
 
 ## 1. Grundlagen und Quellen
 
@@ -67,9 +68,9 @@ adb shell getprop ro.product.model
 
 | Weg | Befehl / Ort | Bedingung |
 |---|---|---|
-| **A. GitHub Actions** | Artefakt **`Epodarien-APK`** (`android.yml`, Job „Build Android APK“, Pfad `Builds/Android/*.apk`, Aufbewahrung 14 Tage). Holen: `gh run download <run-id> -R Xenatosa/epodarien -n Epodarien-APK -D apk` | Nur Läufe auf `main` oder `ci/self-hosted-all` und nur nach grünen Tests. **Für `ui/d2-basis-spielbar` entsteht kein Artefakt** (V-01). Runner `ARAOR` (Labels `self-hosted`, `Windows`, `unity`) muss online sein. |
-| **B. Lokal auf Araor** | `ci/build-apk-local.ps1 -ProjectPath <Checkout> -OutputDirectory <Ordner>` → `Epodarien.apk` plus `apk_info.txt` (Commit, Größe, SHA256, Signatur-Art) | Unity 6000.3.26f1 mit Android-Support. Standardbuild ARM64+x86_64 (für den x86_64-Emulator nötig, `docs/ci/android-apk-windows.md`). Nicht `-Development`. |
-| **C. Merge-Weg** | Stand regulär nach `ci/self-hosted-all` bringen, dann Weg A (`docs/ci/android-apk-windows.md`, Abschnitt „APK-Job ohne Workflow-Änderung“) | Entscheidung New Bot. Der gh-Token hat keinen `workflow`-Scope (`docs/perf/APK_GROESSE_STAND.md`). |
+| **A. GitHub Actions** | Artefakt **`Epodarien-APK`** (`android.yml`, Job „Build Android APK“, Pfad `Builds/Android/*.apk`, Aufbewahrung 14 Tage). Holen: `gh run download <run-id> -R Xenatosa/epodarien -n Epodarien-APK -D apk` | Nur Läufe auf `main` oder `ci/self-hosted-all` und nur nach grünen Tests. Für `ui/d2-basis-spielbar` entsteht kein Artefakt. **Für diese Abnahme nicht vorgesehen** (Entscheidung New Bot, 08.12. 06:52 MEZ). |
+| **B. Lokal auf Araor (entschieden)** | `ci/build-apk-local.ps1 -ProjectPath <Checkout> -OutputDirectory <Ordner>` → `Epodarien.apk` plus `apk_info.txt` (Felder: `APK`, `Commit` = erste 12 Stellen des Commits, `Groesse`, `SHA256`, `Signatur-Art`; `ci/build-apk-local.ps1:138-144`). Das Skript löscht alte APK und alte `apk_info.txt` vor dem Lauf (`:69-72`), damit kein alter Build als Ergebnis gilt | **Das ist die APK-Quelle für die Abnahme** (wie bei c38 und c42, NB-17-Kette von New Bot, spätestens Do 10.12. abends; sobald Araor online ist). Unity 6000.3.26f1 mit Android-Support. Standardbuild ARM64+x86_64 (für den x86_64-Emulator nötig, `docs/ci/android-apk-windows.md`). Nicht `-Development`. |
+| **C. Merge-Weg** | Stand regulär nach `ci/self-hosted-all` bringen, dann Weg A (`docs/ci/android-apk-windows.md`, Abschnitt „APK-Job ohne Workflow-Änderung“) | **Entfällt:** Einen Push auf `ci/self-hosted-all` gibt es nicht (Entscheidung New Bot, 08.12. 06:52 MEZ). |
 
 Größe der APK (Info, `APK_GROESSE_STAND.md`): 157,35 MB (ARM64+x86_64), 136,28 MB (ARM64-only). Abweichung > 10 % vom zuletzt gemessenen Wert als Hinweis notieren.
 
@@ -97,12 +98,19 @@ Hinweis: Auf dem Araor-AVD (API 37, Dev-Build) wurde bis `[Bootstrap] Bereit` **
 5. **Frische Installation:** `adb uninstall com.epodarien.prototype` (Package-ID `BuildScript.cs:75`), dann `adb install Epodarien.apk`. Ein frisches Konto hat Startbestand laut Anhang A.
 6. **Update:** `adb install -r` über einen älteren Stand desselben Signaturtyps (versionCode = Commit-Zeitstempel in Minuten, steigt mit dem Commit). Wechsel Debug-/Release-Signatur scheitert mit `INSTALL_FAILED_UPDATE_INCOMPATIBLE`; das ist dann ein Testumgebungsfehler, kein Spielbefund.
 7. Startbestand und Startgebäude kommen aus den Daten, nicht aus dem Gedächtnis: Anhang A.
+8. **APK-Quelle und Beleg (entschieden New Bot, 08.12.2026 06:52 MEZ):** Die APK wird lokal auf Araor mit `ci/build-apk-local.ps1` gebaut (NB-17-Kette, spätestens Do 10.12.2026 abends, sobald Araor online ist). Kein Push auf `ci/self-hosted-all`. Vor dem ersten Testfall müssen diese drei Belege im Protokoll stehen:
+
+| Beleg | Woher | Im Protokoll eintragen |
+|---|---|---|
+| **APK-Datei** | Dateiname aus `apk_info.txt` (`APK: …`); SHA256 der Datei aus `apk_info.txt` mit dem selbst berechneten Wert vergleichen (`Get-FileHash -Algorithm SHA256 <APK>` bzw. `sha256sum <APK>`) | Dateiname, SHA256 |
+| **Commit-SHA des Builds** | `apk_info.txt` (`Commit: …`, erste 12 Stellen) und `git -C <Checkout> rev-parse --short=12 HEAD`; beide müssen gleich sein; Versionszeile auf dem Startbild = `1.0.0+` plus diese 12 Stellen | Commit-SHA |
+| **Zeitstempel** | `apk_info.txt` enthält **keinen** Zeitstempel (nur die fünf Felder oben). Zeitstempel = Änderungszeit der APK-Datei (`(Get-Item <APK>).LastWriteTime`); zusätzlich den Zeitpunkt aus dem Unity-Build-Log, falls vorhanden. In MEZ umrechnen | Datum und Uhrzeit in MEZ |
 
 ### 2.5 Testfälle Umgebung
 
 | ID | Schritte | Erwartet | Bestanden-Kriterium (messbar) | Quelle |
 |---|---|---|---|---|
-| UM-01 | APK holen (2.2), SHA256 und Version notieren, installieren | Installation ohne Fehler | `adb install` Exit-Code 0; Versionszeile auf dem Startbild = `1.0.0+` + erste 12 Stellen des Test-Commits; SHA256 im Protokoll | `android.yml`, `docs/ci/android-apk-windows.md` |
+| UM-01 | APK aus dem lokalen Araor-Build holen (2.2, Weg B), die drei Belege aus 2.4 Punkt 8 (APK-Datei, Commit-SHA, Zeitstempel) notieren, installieren | Installation ohne Fehler | `adb install` Exit-Code 0; Versionszeile auf dem Startbild = `1.0.0+` + erste 12 Stellen des Test-Commits; SHA256 im Protokoll; Commit in `apk_info.txt` = Commit des Checkouts = Startbild-Version; Zeitstempel des Builds eingetragen | `ci/build-apk-local.ps1`, `docs/ci/android-apk-windows.md` |
 | UM-02 | Frischinstallation, App starten | Startbild erscheint (KA-01) | Prozess `com.epodarien.prototype` läuft 60 s ohne `FATAL EXCEPTION` im Logcat | `zielgeraet.md` |
 | UM-03 | Update-Installation (`adb install -r`) über älteren Stand mit vorhandenem Spielstand | Spielstand bleibt, keine erneute Altersabfrage | Gebäudestufen und Ressourcen (Wert vor Update notieren) nach Update identisch (± Offline-Ertrag, siehe KA-15); Altersabfrage erscheint nicht | `GameBootstrap.cs:220-237` (lokale Altersgruppe) |
 | UM-04 | Release-Charakter prüfen | Kein Debug-Overlay, keine Debug-Buttons | Auf Startbild, Dorf und allen Fenstern ist kein „Häuptlingsfeuer Stufe …“-Debugpanel und kein Reset-Knopf sichtbar (0 Treffer); `PrototypeDebugUI` ist nur mit `EPODARIEN_DEBUG` aktiv (`PrototypeDebugUI.cs:37`) | `BESTAND.md` (Dev-Build verdeckte die Altersabfrage) |
@@ -145,7 +153,7 @@ Reihenfolge einhalten: Die Testfälle bauen aufeinander auf (frisches Konto, Anh
 
 ### 4.1 Gefundene Fenster (Bestandsaufnahme aus dem Code)
 
-**Ergebnis: Im D2-Pfad des Standard-APK gibt es 18 erreichbare Fenster/Ansichten (F01 bis F18), davon F17 nur bedingt. Dazu 6 im Code vorhandene, aber im Standardbuild nicht erreichbare (N1 bis N6). Die Zahl 20 aus dem Auftrag trifft keine dieser Zählungen.** Die 20 stammt sehr wahrscheinlich aus `D2HudCapture` (`Assets/_Project/Scripts/Editor/D2HudCapture.cs:173-192`): 20 Capture-Zustände, die nur **13 verschiedene Ansichten** zeigen (Dorf 3×, Quest-Board 2×, Quest-Detail 2×, Ergebnis 3×, Ausbauen 2×). Abweichung also: **−2 gegenüber 20 erreichbaren Fenstern** bzw. +4 gegenüber 20, wenn man die nicht erreichbaren mitzählt (24). Es gibt eine einzige Szene `Boot` (wird zur Build-Zeit von `SceneSetup.cs:14` erzeugt, **nicht im Repo**; `ProjectSettings/` enthält nur `ProjectVersion.txt`, die Einstellungen setzt `BuildScript.cs`). Prefabs gibt es keine; alle Fenster werden zur Laufzeit in C# gebaut.
+**Soll: 18 Fenster (F01 bis F18)** (Entscheidung New Bot, 08.12.2026 06:52 MEZ). Im D2-Pfad des Standard-APK sind 18 Fenster/Ansichten erreichbar (F01 bis F18), davon F17 nur bedingt. Dazu 6 im Code vorhandene, aber im Standardbuild nicht erreichbare (N1 bis N6). **Erklärung zur Zahl 20 aus dem Auftrag:** Sie stammt aus `D2HudCapture` (`Assets/_Project/Scripts/Editor/D2HudCapture.cs:173-192`): 20 Capture-Zustände, die nur **13 verschiedene Ansichten** zeigen (Dorf 3×, Quest-Board 2×, Quest-Detail 2×, Ergebnis 3×, Ausbauen 2×). Ein Capture-Zustand ist ein Bild, kein Fenster; deshalb sind es 20 Bilder für weniger Fenster. Das ist eine Erklärung, kein Fehler und keine Lücke. Der geplante Beenden-Dialog (Abschnitt 6) ist in dieser Zählung noch nicht enthalten (L-22). Es gibt eine einzige Szene `Boot` (wird zur Build-Zeit von `SceneSetup.cs:14` erzeugt, **nicht im Repo**; `ProjectSettings/` enthält nur `ProjectVersion.txt`, die Einstellungen setzt `BuildScript.cs`). Prefabs gibt es keine; alle Fenster werden zur Laufzeit in C# gebaut.
 
 Die „Fenster“-Definition hier: eigene Ansicht, Overlay, Panel, Sheet oder Meldung, die der Spieler auf dem echten Spielpfad sieht. Dock-Tabs sind Navigation, keine Fenster (Abschnitt 5). Zustände eines Fensters (Sieg/Niederlage/Wiederholung, Quest-Tabs) zählen als ein Fenster.
 
@@ -240,9 +248,9 @@ Code: `HudD2View.cs:721` `SelectDockTab`; Tabs und Schlüssel `HudD2Layout.DockK
 
 ## 6. Android-Zurück je Fenster und Szene
 
-**Wie der Code arbeitet:** Zurück wird als Escape-Taste gelesen (`HudD2Navigation.BackPressedThisFrame`, Input System per Reflection oder Legacy-Input, `HudD2Navigation.cs:19-29`). Das gilt nur, wenn die Android-Zurück-Geste in diesem Build tatsächlich als Escape ankommt. **AZ-01 prüft das zuerst**. `GameHud.HandleAndroidBack` (`GameHud.cs:656-693`) arbeitet in dieser Reihenfolge ab: alter Quest-Dialog → Epochen-Dialog → Ruka-Splash → Quest-Board (schließt komplett) → Ergebnisfenster → Lager-Fenster → Gebäudepanel → Helden-Detail → Level-Details → Status → sonst, wenn nicht Dorf, **Dorf**. Im Dorf passiert nichts. Eigene Zurück-Behandlung hat sonst nur der Startbildschirm (`StartScreenView.cs:177-200`, nur Info-/Einstellungspanel, beide unerreichbar).
+**Wie der Code arbeitet:** Zurück wird als Escape-Taste gelesen (`HudD2Navigation.BackPressedThisFrame`, Input System per Reflection oder Legacy-Input, `HudD2Navigation.cs:19-29`). Das gilt nur, wenn die Android-Zurück-Geste in diesem Build tatsächlich als Escape ankommt. **AZ-01 prüft das zuerst**. `GameHud.HandleAndroidBack` (`GameHud.cs:656-693`) arbeitet in dieser Reihenfolge ab: alter Quest-Dialog → Epochen-Dialog → Ruka-Splash → Quest-Board (schließt komplett) → Ergebnisfenster → Lager-Fenster → Gebäudepanel → Helden-Detail → Level-Details → Status → sonst, wenn nicht Dorf, **Dorf**. Im gelesenen Stand `22b1e30` passiert im Dorf nichts. **Entscheidung New Bot, 08.12.2026 06:52 MEZ: Fürs Spielbare wird ein Beenden-Dialog im D2-Stil gebaut.** Damit gilt für das Dorf die Erwartung „Zurück öffnet den Dialog“ (AZ-05, AZ-21 bis AZ-23). Der Dialog ist im gelesenen Code noch nicht vorhanden; Fundstellen und Texte sind deshalb aus dem Build abzulesen. Eigene Zurück-Behandlung hat sonst nur der Startbildschirm (`StartScreenView.cs:177-200`, nur Info-/Einstellungspanel, beide unerreichbar).
 
-**Bewertungsregel:** Die Spalte „Erwartung nach Code“ ist die Erwartung. Weicht das Gerät davon ab, ist das ein **Befund**. Ist im Code gar nichts definiert (Zeilen AZ-02 bis AZ-05, AZ-14), prüft der Test, was passiert, hält es fest und meldet es als **Befund „nicht definiert“**; der Test selbst gilt dann als „Beobachtung dokumentiert“.
+**Bewertungsregel:** Die Spalte „Erwartung nach Code“ ist die Erwartung. Weicht das Gerät davon ab, ist das ein **Befund**. Ist im Code gar nichts definiert (Zeilen AZ-02 bis AZ-04), prüft der Test, was passiert, hält es fest und meldet es als **Befund „nicht definiert“**; der Test selbst gilt dann als „Beobachtung dokumentiert“. Für das Dorf (AZ-05) ist die Erwartung durch die Entscheidung vom 08.12. 06:52 MEZ festgelegt: Beenden-Dialog.
 
 | ID | Szene/Fenster | Aktion | Erwartung nach Code (Quelle) | Bestanden-Kriterium |
 |---|---|---|---|---|
@@ -250,7 +258,7 @@ Code: `HudD2View.cs:721` `SelectDockTab`; Tabs und Schlüssel `HudD2Layout.DockK
 | AZ-02 | Ladebild (F01) | Zurück | Nicht definiert; `GameHud.Update` verarbeitet Zurück nur nach dem Aufbau (`GameHud.cs:198-210`) | Verhalten festhalten (nichts / App in Hintergrund / App beendet). Kein Absturz mit Fehlermeldung, kein ANR. **Befund-Eintrag „nicht definiert“** |
 | AZ-03 | Startbildschirm (F02) | Zurück | Nicht definiert (nur Info/Einstellungen, beide nicht erreichbar) | Wie AZ-02; zusätzlich: Dorf darf dadurch **nicht** ohne Tippen/Altersabfrage erscheinen |
 | AZ-04 | Altersabfrage (F03) | Zurück | Nicht definiert (kein Handler in `AgeGateDialog.cs`) | Wie AZ-02; zusätzlich: Es darf **kein** Dorf ohne Altersauswahl erscheinen und keine Altersgruppe gespeichert werden (nach Neustart muss die Abfrage wieder kommen) |
-| AZ-05 | Dorf (F04), kein Fenster offen | Zurück | **Nichts** (`HandleAndroidBack` hat keinen Zweig für das Dorf). Auftragserwartung „Beenden-Dialog“ steht **nicht** im Code | Verhalten festhalten. Es erscheint **kein** Beenden-Dialog: **Befund B-AZ-05** (Optik/Verhalten: fehlt). Verlässt die App ungefragt den Vordergrund, gilt zusätzlich AZ-05b: Neustart danach zeigt den gespeicherten Stand (siehe KA-15) |
+| AZ-05 | Dorf (F04), kein Fenster offen | Zurück | **Der Beenden-Dialog im D2-Stil öffnet sich** (Entscheidung New Bot, 08.12.2026 06:52 MEZ). Im gelesenen Stand `22b1e30` hat `HandleAndroidBack` keinen Zweig für das Dorf; der Dialog wird gebaut | Nach 1× Zurück ist der Dialog sichtbar, vollständig (Titel, Text, Knöpfe „Abbrechen“ und „Beenden“ bzw. die Beschriftungen aus dem Build, ablesen), 0 Exceptions im Logcat. Das Dorf liegt darunter (ob gedimmt, aus dem Build ablesen), die App bleibt im Vordergrund. Passiert **nichts**, oder verlässt die App ungefragt den Vordergrund, ist das ein **Befund** (Dialog fehlt bzw. falsches Verhalten). **Der frühere Befund „nichts passiert“ ist damit zur Erwartung geworden, die mit dem Dialog bestanden ist** |
 | AZ-06 | Gebäudepanel (F06) | Zurück | Panel schließt, Seite darunter bleibt (`MenuD2Screens.cs:254-260`) | 1× Zurück → Panel weg, Kosten unverändert, Dorf sichtbar |
 | AZ-07 | Bauen (F07) | Zurück | Dorf (`GameHud.cs:692`) | 1× Zurück → Dorf; Dock zeigt Dorf aktiv |
 | AZ-08 | Helden-Liste (F08) | Zurück | Dorf | wie AZ-07 |
@@ -258,26 +266,72 @@ Code: `HudD2View.cs:721` `SelectDockTab`; Tabs und Schlüssel `HudD2Layout.DockK
 | AZ-10 | Armee (F10) | Zurück | Dorf | wie AZ-07 |
 | AZ-11 | Karte (F11) ohne Overlay | Zurück | Dorf | wie AZ-07 |
 | AZ-12 | Level-Details (F12) | Zurück | Details schließen, Karte bleibt (`MapPageLayout.cs:1027-1032`) | 1× Zurück → Karte ohne Details |
-| AZ-13 | Aufstellungsvorschau (F13) | Zurück | **Nicht definiert für die Vorschau**: `MapPageLayout.HandleBack` kennt nur die Level-Details. Der Code fällt auf „Seite ≠ Dorf → Dorf“ zurück (`GameHud.cs:692`); die Vorschau wird beim Seitenwechsel abgeräumt (`MapPageLayout.cs:288-300`). Erwartung des Spielers: zurück zur Karte | Beobachten: landet das Spiel im **Dorf** statt auf der Karte, ist das **Befund**. Kein Kampf darf gestartet worden sein; Armee-Bestand und Ressourcen unverändert; General-Knopf nicht mehr sichtbar |
+| AZ-13 | Aufstellungsvorschau (F13) | Zurück | **Nicht definiert für die Vorschau**: `MapPageLayout.HandleBack` kennt nur die Level-Details. Der Code fällt auf „Seite ≠ Dorf → Dorf“ zurück (`GameHud.cs:692`); die Vorschau wird beim Seitenwechsel abgeräumt (`MapPageLayout.cs:288-300`). Erwartung des Spielers: zurück zur Karte | Beobachten: landet das Spiel im **Dorf** statt auf der Karte, ist das **Befund** (geht in die **NB-17-Fixrunde**, Entscheidung New Bot, 08.12.2026 06:52 MEZ; der Testfall bleibt unverändert). Kein Kampf darf gestartet worden sein; Armee-Bestand und Ressourcen unverändert; General-Knopf nicht mehr sichtbar |
 | AZ-14 | Ergebnisfenster (F14) | Zurück | Fenster schließt, Seite darunter bleibt (Karte) (`GameHud.cs:678-682`) | 1× Zurück → Fenster weg. Kontostand unmittelbar davor und danach identisch (keine doppelte oder fehlende Gutschrift gegenüber KA-12/13) |
 | AZ-15 | Quest-Board, Listenansicht (F15) | Zurück | Board schließt (`GameHud.cs:673-677`) | 1× Zurück → Dorf, Board weg |
 | AZ-16 | Quest-Detail (F16) | Zurück | **Schließt das gesamte Board**; der Pfeil im Fenster dagegen führt nur zur Liste (`CoreFlowOverlays.cs:640-649`) | 1× Zurück → Dorf. Der Unterschied zum Pfeil ist **Befund (Inkonsistenz)**, wenn er sichtbar wird (Beobachtung: Pfeil → Liste, Zurück → Dorf) |
 | AZ-17 | Epochen-Dialog (F17) | Zurück | Dialog schließt wie „Später“ (`GameHud.cs:663-667`) | nur prüfbar, wenn erreichbar; sonst „nicht prüfbar“ |
 | AZ-18 | Meldung (F18) | Zurück während Toast | Kein eigener Handler; wirkt wie auf der Seite darunter | Nach Zurück bleibt kein Toast stehen und die Seite verhält sich wie AZ-05/07..11 |
-| AZ-19 | Schnell mehrfach | 5× Zurück innerhalb 2 s aus Quest-Detail, später aus Helden-Detail | Schließt Schritt für Schritt bis Dorf, dann nichts | Endzustand Dorf (oder wie AZ-05), 0 Exceptions im Logcat, kein Hänger |
+| AZ-19 | Schnell mehrfach | 5× Zurück innerhalb 2 s aus Quest-Detail, später aus Helden-Detail | Schließt Schritt für Schritt bis Dorf, dann öffnet sich der Beenden-Dialog | Endzustand Dorf; bei weiteren Zurück-Drücken öffnet sich der Beenden-Dialog (AZ-05), 0 Exceptions im Logcat, kein Hänger |
 | AZ-20 | Zurück nach Hintergrund | Fenster öffnen (z. B. Gebäudepanel), Home, App wieder öffnen, Zurück | wie AZ-06 | Fenster wie vor dem Hintergrund, Zurück schließt es |
+| AZ-21 | Beenden-Dialog offen | Knopf „Abbrechen“ tippen; danach erneut: Dialog öffnen und **erneut Zurück** | Der Dialog schließt, das Spiel läuft weiter (Entscheidung New Bot, 08.12.2026 06:52 MEZ) | Beide Wege einzeln prüfen: Nach „Abbrechen“ und nach erneutem Zurück ist der Dialog weg (0 Restelemente), das **Dorf** ist sichtbar und bedienbar (Dock reagiert, Gebäude antippbar), die App läuft weiter (Prozess `adb shell pidof com.epodarien.prototype` unverändert). Ressourcen und Gebäudestufen vor und nach dem Schließen identisch (± Ertrag Δt, Abschnitt 3). Danach 1× Zurück öffnet den Dialog erneut |
+| AZ-22 | Beenden-Dialog offen | Zustand notieren (Gebäudestufen, Ressourcen, Armee, aktive Quest, Kampagne). Knopf „Beenden“ tippen | Die App wird beendet; der Speicherstand bleibt beim Kaltstart erhalten (Entscheidung New Bot, 08.12.2026 06:52 MEZ) | Nach „Beenden“ ist die App nicht mehr im Vordergrund (Launcher/Home sichtbar) und `adb shell pidof com.epodarien.prototype` liefert **keine** PID. Kaltstart aus dem Launcher: Stand = notierter Stand (± Offline-Ertrag, Regeln wie KA-15), Altersabfrage erscheint nicht. Der Speichervorgang beim Beenden ist im Code `GameBootstrap.cs:341` `OnApplicationQuit` (ob er beim Beenden über den Dialog greift, ist am Build zu prüfen). Logcat ohne `FATAL EXCEPTION` |
+| AZ-23 | Beenden-Dialog offen | Screenshot auf G-A und G-B neben eine D2-Vorlage legen (Abschnitt 4.2 Punkt F, Anhang B) | Dialog im Stil D2 „Obsidian & Glut“, Texte lesbar (Entscheidung New Bot, 08.12.2026 06:52 MEZ) | Punkte D, E, F aus 4.2 erfüllt: kein Überlappen, nichts abgeschnitten, Palette D2, kein Blau, kein `hud_c_`-Sprite. Schrift und Kontrast nach Abschnitt 7: Fließtext ≥ 36 Canvas-px, kompakte Labels ≥ 30 Canvas-px, Kontrast ≥ 4,5 : 1. Knöpfe ≥ 120 × 120 Canvas-px (`vorlage_D2.md`). Texte ohne Platzhalter und ohne fehlende Zeichen (TX-04, TX-05) |
 
 ## 7. Texte lesbar
 
 **Maße.** Der Canvas ist immer 1080 breit (`CanvasScaler` 1080×1920, `matchWidthOrHeight = 0`). Auf G-A (720 px, 320 dpi) und G-B (1080 px, 480 dpi) ist die Breite beide Male 360 dp, also **1 sp = 3 Canvas-px**. Umrechnung für Messungen: Canvas-px = Geräte-px × 1080 / Bildschirmbreite in px (G-A: × 1,5; G-B: × 1,0).
 
-**Schwelle Mindestschrift.** Auftragsvorgabe: **≥ 12 sp = ≥ 36 Canvas-px**. Befund aus dem Code (V-05): Der Standardtext ist 32 px, Dock-Label 30 (aktiv 34), und Auto-Size-Minima liegen bei 8 bis 20 px (`TmpVisibilityGuard.cs:15` setzt 8 als Untergrenze; `CoreFlowOverlays.cs:549-551` 14 für Quest-Tabs). Der Test mit 36 Canvas-px endet daher voraussichtlich mit Befunden. **Die Schwelle ist vor dem 11.12. verbindlich festzulegen** (Fabian/Design). Bis dahin gilt 36 Canvas-px; ein Abweichungswert wird hier eingetragen: **Schwelle X = ____ Canvas-px (offen, L-03)**.
+**Schwelle Mindestschrift (harte Schwellen, Entscheidung New Bot, 08.12.2026 06:52 MEZ).**
+
+| Textart | Schwelle | In Canvas-px (1 sp = 3 Canvas-px bei 360 dp Breite) |
+|---|---|---|
+| **Fließtext** | ≥ **12 sp** | ≥ **36 Canvas-px** (bei 1080×1920) |
+| **Kompakte Labels** und **Auto-Size-Minimum** | ≥ **10 sp** | ≥ **30 Canvas-px** |
+
+**Alles darunter ist ein Befund, der vor Freitag behoben wird.** Zuordnung (QA-Festlegung, weil die Entscheidung die Textarten nicht einzeln aufzählt): *Fließtext* = zusammenhängende Sätze (Beschreibungen, Hinweise, Dialogtexte, Altersabfrage-Text, Questbeschreibung, Ergebnis-/Verlusttext, Untertitel mit Satz). *Kompakte Labels* = kurze Beschriftungen (Tab-Labels, Chips, Dock-Labels, Kostennamen, Captions, Mengen und Namen in Kacheln, Kategorie-Labels). Ist die Zuordnung eines Textes unklar, gilt die strengere Schwelle (36 px) und die Unklarheit steht in der Bemerkung.
+
+**Warum die Untergrenze im Code zählt:** Ein Text mit fester Größe kann durch Auto-Size bis zu seinem Minimum schrumpfen. Das Theme `ui_d2_theme.json` setzt bei den meisten Stilen `min_size` 20 und schaltet Auto-Size ein, wenn `min_size < size` (`UiTypography.cs:150-153`); zusätzlich können der Laufzeit-Schutz `TmpVisibilityGuard` (`MinimumFontSize = 8`, `TmpVisibilityGuard.cs:15`, bei verschluckten Texten) und `MenuD2Text.Apply` → `FitLineVertically` (Untergrenze 8, `MenuD2Components.cs:37`) ein Minimum von 8 px setzen. Deshalb wird **jeder Text im ungünstigsten Zustand** gemessen (längster Text, größte Zahl, alle Tabs und Chips) und zusätzlich jedes **eingestellte Auto-Size-Minimum** mit der Schwelle 30 px verglichen (TX-10).
+
+### 7.1 Zu prüfende Stellen aus dem Code (Stand `22b1e30`, Canvas-px)
+
+Werte sind die im Code gesetzten Größen, keine Messung am Build. **Achtung:** `MenuD2Screens.MakeText` übernimmt bei vorhandenem Theme die Stilwerte `body`/`panel_title` (Größe 24/40, min 20; `MenuThemeD2.cs:173-176`), die übergebene Größe greift nur ohne Theme. Welche Größe am Bildschirm erscheint, zeigt nur die Messung. Die Liste nennt die Stellen mit Größen oder Minima unter 30 px, die ich gefunden habe; sie ist keine Garantie auf Vollständigkeit. Maßgeblich ist die Messung am Bildschirm (TX-01, TX-10). „fest“ = feste Größe, „min“ = Auto-Size-Minimum. Bei min unter 30 px ist das Minimum selbst unter der Schwelle; ob der Text am Bildschirm wirklich so klein wird, zeigt erst die Messung.
+
+| Stelle (Datei:Zeile) | Element | Wert | Textart (QA-Zuordnung) | Unter der Schwelle? |
+|---|---|---|---|---|
+| `TmpVisibilityGuard.cs:15` | Laufzeit-Schutz, setzt `fontSizeMin` | 8 (min) | Auto-Size-Minimum | **ja** (30) |
+| `MenuD2Components.cs:37` | `FitLineVertically` über `MenuD2Text.Apply` | ≥ 8 (min) | Auto-Size-Minimum | **ja** (30) |
+| `CoreFlowOverlays.cs:1314,1316` | Belohnungsbetrag `RewardAmount_i` in der Quest-Zeile (Board) | 12 fest, 10 min | kompaktes Label | **ja** (30) |
+| `MenuD2Screens.cs:836` | Ressourcenname in Kostenzelle der Bauen-Karte | 12 fest | kompaktes Label | **ja** (30) |
+| `CoreFlowOverlays.cs:844,847` | Quest-Kategorie `QuestCategory` | 14 fest, 11 min | kompaktes Label | **ja** (30) |
+| `MenuD2Screens.cs:568` | Beschriftung „nächste Stufe“ im Gebäudepanel | 14 fest | kompaktes Label | **ja** (30) |
+| `MenuD2Screens.cs:616` | Kostenname in der Kostenkachel des Gebäudepanels | 14 fest | kompaktes Label | **ja** (30) |
+| `CoreFlowOverlays.cs:549-551` | Tab-Labels im Quest-Board | 14 min | kompaktes Label | **ja** (30) |
+| `CoreFlowOverlays.cs:864` | Questbeschreibung `QuestDescription` | 18 fest, 14 min | Fließtext | **ja** (36) |
+| `CoreFlowOverlays.cs:1550` | Untertitel `SummarySubtitle` der Zusammenfassungskarte im Quest-Board | 17 fest, 12 min | Fließtext | **ja** (36) |
+| `MenuD2Screens.cs:620` | „Vorhanden“-Wert in Kostenkachel | 13 fest | kompaktes Label | **ja** (30) |
+| `MenuD2Screens.cs:859` | Status im Bauen | 16 fest, 13 min | kompaktes Label | **ja** (30) |
+| `CoreFlowOverlays.cs:1429` | Belohnungsname in Kachel | 15 fest | kompaktes Label | **ja** (30) |
+| `MenuD2Screens.cs:559` | Beschriftung „aktuelle Stufe“ | 16 fest | kompaktes Label | **ja** (30) |
+| `CoreFlowOverlays.cs:256` | Belohnungsname `Name` | 18 fest | kompaktes Label | **ja** (30) |
+| `HudD2View.cs:481` | Quest-Hinweis im Dorf | 18 fest | Fließtext | **ja** (36) |
+| `CoreFlowOverlays.cs:69` | Zeile „Wiederholung · 30% Beute“ | 19 fest | kompaktes Label | **ja** (30) |
+| `MenuD2Screens.cs:473` | Untertitel im Bauen-/Helden-Kopf | 20 fest | Fließtext | **ja** (36) |
+| `ui_d2_theme.json` (`typography[*].min_size`) | die meisten Stile: min 20; `button_primary` 30; `topbar_value` 28 | 20 bis 30 (min) | Auto-Size-Minimum | **ja**, wo unter 30 |
+| `MenuD2Screens.cs:1703` | Filter-Chips (`MakeCompactFilterButton`) | 22 fest, 14 min | kompaktes Label | **ja** (30) |
+| `MenuD2Screens.cs:1731` | Filter-Beschriftungen (`CompactFilterLabels`) | ≥ 13 (min) | kompaktes Label | **ja** (30) |
+| `MenuD2Screens.cs:1375,1395` | Texte auf Heldenkarten (`MakeHeroCardText`) | 15 min | kompaktes Label | **ja** (30) |
+| `HeroDetailScreen.cs:579` | Fähigkeitsbeschreibung im Helden-Detail | 20 fest, 16 min | Fließtext | **ja** (36) |
+| `StartScreenView.cs:255` | Knopfbeschriftung auf dem Startbild | 26 fest, 18 min | kompaktes Label | **ja** (30) |
+| `HudD2Layout.cs:98` | Dock-Label inaktiv | 30 fest | kompaktes Label | nein (genau 30) |
+| `HudD2Layout.cs:97` | Dock-Label aktiv | 34 fest | kompaktes Label | nein |
 
 **Messmethode Schriftgröße (Kalibrierung ohne Unity):** Screenshot mit `adb exec-out screencap -p > shot.png`. Im selben Screenshot die Höhe eines Großbuchstabens (ohne Unterlänge) des zu messenden Textes in Pixeln bestimmen (Bildbearbeitung oder Python/Pillow, Anhang C) und mit der Großbuchstabenhöhe der Dock-Beschriftung (inaktiv **30 Canvas-px** laut `HudD2Layout.cs:98` `DockInactiveLabelFont`; aktiv 34, `:97`) vergleichen: Schrift = 30 × (Höhe Messtext / Höhe Dock-Label inaktiv), gleiche Schriftfamilie vorausgesetzt. Bei anderer Familie nur Näherung; das steht in der Bemerkung. Hinweis: Die 30 stammt aus dem Quellcode (Layout-Konstante), nicht aus einer Messung am Build.
 
 | ID | Prüfung | Schritte | Bestanden-Kriterium (messbar) |
 |---|---|---|---|
-| TX-01 | Mindestschriftgröße | Je Fenster F04 bis F16, F18 ein Screenshot auf G-A; **kleinsten sichtbaren Text** messen und eintragen | Kleinster Text je Fenster ≥ **36 Canvas-px (12 sp)** bzw. ≥ Schwelle X. Verdachtsstellen laut Code (Messung!): Tab-Labels im Quest-Board (Min 14), Auto-Size-Texte in Kacheln (Min 8 bis 20), Belohnungsnamen (`CoreFlowOverlays.cs:256`, 18 px), Untertitel im Bauen-Kopf (20 px, `MenuD2Screens.cs:~470`). Jede Stelle unter der Schwelle: ein Befund-Eintrag mit Fenster, Messwert und Ausschnitt |
+| TX-01 | Mindestschrift Fließtext (≥ 12 sp = 36 Canvas-px) | Je Fenster F01 bis F18 (plus Beenden-Dialog, AZ-23) ein Screenshot auf G-A und G-B, im ungünstigsten Zustand (längste Texte); jeden **Fließtext** messen (Messmethode unten); zusätzlich die Stellen aus 7.1 mit Textart „Fließtext“ gezielt aufsuchen | Jeder Fließtext ≥ **36 Canvas-px (12 sp)**, gemessen im ungünstigsten Zustand. Kleinste Stelle je Fenster eintragen. Jede Stelle darunter: ein Befund mit Fenster, Messwert und Ausschnitt; er wird **vor Freitag** behoben. Gezielte Stellen laut Code: Questbeschreibung (`CoreFlowOverlays.cs:864`, min 14), `SummarySubtitle` (`:1550`, min 12), Quest-Hinweis im Dorf (`HudD2View.cs:481`, 18), Untertitel im Bauen-/Helden-Kopf (`MenuD2Screens.cs:473`, 20) |
+| TX-10 | Mindestschrift kompakte Labels und Auto-Size-Minimum (≥ 10 sp = 30 Canvas-px) | Dieselben Screenshots wie TX-01; jeden **kompakten Label**-Text messen; zusätzlich jedes eingestellte **Auto-Size-Minimum** aus 7.1 prüfen (Code-Wert) und am Bildschirm nachsehen, ob ein Text wirklich so klein wird | Jedes kompakte Label ≥ **30 Canvas-px (10 sp)**, gemessen im ungünstigsten Zustand. Jedes Auto-Size-Minimum im Code ≥ **30 Canvas-px**; ein Minimum darunter ist ein Befund, auch wenn der Text am Bildschirm größer ist (er kann bei Platznot schrumpfen), mit Fundstelle. Jede Stelle darunter: Befund mit Messwert und Ausschnitt; er wird **vor Freitag** behoben. Gezielte Stellen laut Code: Laufzeit-Schutz `TmpVisibilityGuard.cs:15` (8), `MenuD2Components.cs:37` (8), Belohnungsbetrag `CoreFlowOverlays.cs:1316` (min 10), Kostenzellen `MenuD2Screens.cs:836,946,957` (12 bzw. min 10), Quest-Kategorie `CoreFlowOverlays.cs:847` (min 11), Quest-Board-Tabs `CoreFlowOverlays.cs:549-551` (min 14), Theme `min_size` 20 |
 | TX-02 | Kontrast | Je Fenster ein Screenshot (nicht JPEG-komprimiert); Vorder- und Hintergrundfarbe jedes Texttyps als Pixelwert nehmen (Anhang C); Verhältnis nach WCAG 2.2 | Normaler Text ≥ **4,5 : 1**; nur für „große Schrift“ nach WCAG 1.4.3 (≥ 24 sp = 72 Canvas-px, fett ≥ 18,7 sp = 56 Canvas-px) und für Komponenten gilt ≥ 3 : 1; gesperrte/inaktive Elemente nach WCAG ausgenommen, aber lesbar sein sollen sie trotzdem (Wert eintragen). Verdachtsstellen: Chip-Text R/SR/SSR (`ENDE_P4H.md`), Muted-Text #B9A988 auf Panel, Text auf Key-Art im Startbild. Auf dem Verlauf der Panels den **ungünstigsten** Hintergrundpunkt im Textbereich nehmen |
 | TX-03 | Nichts abgeschnitten | Alle Fenster, G-A und G-B, Normalzustand und größter Zahlenzustand (große Ressourcenwerte, lange Heldennamen, lange Questtitel) | 0 Texte mit Endung „…“ oder halb sichtbaren Buchstaben bei Pflichttext (Titel, Knöpfe, Kosten, Werte); 0 Texte, die über den Rand ihrer Karte, des Knopfes oder des Displays ragen. Großzahlen: Werte ≥ 1 000 sind lesbar gekürzt (z. B. `1,2K`) und nicht abgeschnitten |
 | TX-04 | Keine Platzhalter | Jedes Fenster ansehen; zusätzlich Logcat auf `[UiStrings]` | 0 sichtbare Texte, die wie ein Schlüssel aussehen (Punkte und Kleinbuchstaben wie `hud.d2.quest.title.q01`, `battle.result.…`, `army.…`), 0 sichtbare `{0}`, `{1}`, `%s`, „null“, „TODO“, „Lorem“, „XXX“; `adb logcat -d -s Unity \| findstr UiStrings` zeigt 0 Zeilen mit „Key … nicht auflösbar“ oder „fehlt“ (Fehlender Schlüssel gibt den Schlüssel selbst aus, `UiStrings.cs:506-528`) |
@@ -323,7 +377,7 @@ Auswertung nach dem Lauf: `findstr /i "Exception FATAL ANR Error NullReference" 
 | **Blocker** | Der Kernablauf oder die App ist nicht benutzbar oder Spielstand geht verloren. Genau diese Fälle: (B1) APK lässt sich nicht installieren oder startet nicht; (B2) Absturz oder ANR im Kernablauf (SM-01/02); (B3) Laden hängt oder dauert **> 30 s** (KA-01 bis KA-03); (B4) Kernablauf kommt vor KA-14 nicht weiter (Sackgasse, Fenster öffnet nicht, Quest nicht abholbar, Kampf liefert kein Ergebnis); (B5) Kosten oder Belohnungen weichen von den Daten ab, so dass der Ablauf nicht mehr stimmt (Abweichung über der Δt-Toleranz aus Abschnitt 3); (B6) Spielstand nach Neustart verloren oder zurückgesetzt (KA-15/16); (B7) `Debug.LogError`-Zeile `[Bootstrap] …` oder `GameDatabase fehlt` im Logcat; (B8) Android-Zurück kommt nicht an (AZ-01) | **Abbruchregel:** Bei einem Blocker im Kernablauf (KA) wird der Lauf auf diesem Gerät **abgebrochen**, der Blocker mit Beleg gemeldet, danach wird nach der Korrektur **ab KA-01 mit frischer Installation** neu gestartet. Blocker außerhalb des Kernablaufs (Dock, Zurück, Text) stoppen nur den jeweiligen Bereich; übrige Bereiche laufen weiter |
 | **Befund** | Alles, was der Spieler **sieht** und was dem Kriterium oder dem Stil D2 widerspricht: Überlappung, Abschneiden, falscher oder fehlender Text, falsche Farbe oder Form, Schrift unter der Schwelle, Kontrast < 4,5 : 1, Reaktion ≥ 300 ms, Fenster bleibt hängen, falsche Zurück-Ziele, Platzhalter. **Fabians Regel: „Wenn man es nicht sieht ist es mir egal … Optik ist alles.“** Sichtbar ⇒ Befund, unabhängig von der Größe | Wird als GitHub-Issue gemeldet (Abschnitt 10) und im Protokoll mit Beleg geführt |
 | **Ausnahmeliste** | Abweichung, die man im Spiel **nicht sieht** (z. B. 1 px Versatz unter dem Wahrnehmbaren, Logcat-Warnung ohne sichtbare Wirkung) | Kein Issue. Eintrag in die Ausnahmeliste mit **Messwert und Nahaufnahme**, Fabian entscheidet |
-| **Beobachtung** | Verhalten, für das es **keinen Sollwert** gibt (z. B. Zurück im Dorf, Lagerkappe, Akku). Messwert und Verhalten werden festgehalten, aber nicht bewertet | Steht im Protokoll; die Soll-Entscheidung steht in Abschnitt 12 |
+| **Beobachtung** | Verhalten, für das es **keinen Sollwert** gibt (z. B. Lagerkappe vor der NB-17-Fixrunde, Akku). Zurück im Dorf hat seit 08.12. 06:52 MEZ einen Sollwert (Beenden-Dialog, AZ-05). Messwert und Verhalten werden festgehalten, aber nicht bewertet | Steht im Protokoll; die Soll-Entscheidung steht in Abschnitt 12 |
 
 **Ergebniswerte im Protokoll:** `OK`, `Befund`, `Blocker`, `Beob.` (Beobachtung), `n.p.` (nicht prüfbar, Grund in der Bemerkung). Ein Testfall ist `OK` nur, wenn **alle** Teilkriterien erfüllt sind. `n.p.` ist nie `OK`; die Menge der `n.p.` steht im Abnahmebericht.
 
@@ -423,6 +477,9 @@ Ablage der Belege: `abnahme_2026-12-11/<Gerät>/<ID>_<laufende Nr>.png|mp4|txt`.
 | AZ-18 | Android-Zurück | G-A | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | AZ-19 | Android-Zurück | G-A | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | AZ-20 | Android-Zurück | G-A | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
+| AZ-21 | Android-Zurück | G-A | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
+| AZ-22 | Android-Zurück | G-A | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
+| AZ-23 | Android-Zurück | G-A und G-B | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | TX-01 | Texte lesbar | G-A und G-B | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | TX-02 | Texte lesbar | G-A und G-B | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | TX-03 | Texte lesbar | G-A und G-B | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
@@ -432,6 +489,7 @@ Ablage der Belege: `abnahme_2026-12-11/<Gerät>/<ID>_<laufende Nr>.png|mp4|txt`.
 | TX-07 | Texte lesbar | G-A und G-B | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | TX-08 | Texte lesbar | G-A und G-B | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | TX-09 | Texte lesbar | G-A und G-B | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
+| TX-10 | Texte lesbar | G-A und G-B | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | SM-01 | Smoke und Stabilität | G-A, G-B, G-C | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | SM-02 | Smoke und Stabilität | G-A, G-B, G-C | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
 | SM-03 | Smoke und Stabilität | G-A, G-B, G-C | ☐ OK ☐ Befund ☐ Blocker ☐ Beob. ☐ n.p. | | |
@@ -453,7 +511,8 @@ Ablage der Belege: `abnahme_2026-12-11/<Gerät>/<ID>_<laufende Nr>.png|mp4|txt`.
 | Kaltstart bis Dorf auf G-C (KA-05) | | | s | |
 | Dock-Reaktion t1 / t2, größter von 10 (DT-05) | | | ms | |
 | Dock-Reaktion erster Wechsel nach Start (DT-09) | | | ms | |
-| Kleinster Text je Fenster (TX-01) | | | Canvas-px | |
+| Kleinster Fließtext je Fenster (TX-01) | | | Canvas-px | |
+| Kleinstes kompaktes Label je Fenster (TX-10) | | | Canvas-px | |
 | Niedrigster Kontrast (TX-02) | | | :1 | |
 | 90.-Perzentil Frame-Zeit je Szene (SM-04) | | | ms | |
 | TOTAL PSS (SM-08) | | | MB | |
@@ -463,10 +522,10 @@ Ablage der Belege: `abnahme_2026-12-11/<Gerät>/<ID>_<laufende Nr>.png|mp4|txt`.
 
 | Nr | Lücke oder offener Punkt | Wirkung auf die Abnahme | Wer entscheidet / was fehlt |
 |---|---|---|---|
-| L-01 | Für `ui/d2-basis-spielbar` entsteht keine APK in CI (V-01). Lokaler Build auf Araor (`ci/build-apk-local.ps1`) oder Merge-Weg nötig | Ohne APK ist am 11.12. nichts zu testen | Lead Dev/New Bot: Weg und Termin festlegen |
+| L-01 | ~~Für `ui/d2-basis-spielbar` entsteht keine APK in CI.~~ **Geschlossen** (Entscheidung New Bot, 08.12.2026 06:52 MEZ): Die APK wird lokal auf Araor mit `ci/build-apk-local.ps1` gebaut (wie bei c38 und c42), durch die NB-17-Kette von New Bot, sobald Araor online ist, spätestens Do 10.12.2026 abends. Kein Push auf `ci/self-hosted-all` | Offen bleibt nur die Lieferung der APK und ihres Belegs (2.4 Punkt 8) | NB-17-Kette von New Bot |
 | L-02 | Kein belegter grüner Unity-Lauf auf dem Teststand (V-02); `22b1e30` lief noch nicht | Risiko Kompilier-/Testfehler vor Abnahme | CI-Lauf auf `22b1e30` abwarten und im Protokoll eintragen |
-| L-03 | Mindestschrift: 12 sp (36 Canvas-px) laut Auftrag, Code hat 30 bis 32 px im Standard und Auto-Size bis 8 px | TX-01 endet voraussichtlich in Befunden | Fabian/Design: Schwelle X festlegen (Abschnitt 7) |
-| L-04 | Keine Kampfansicht (V-06): Level-1-Kampf nur als Ergebnisfenster; „FPS im Kampf“ nicht messbar | KA-11 prüft nur Ergebnis; SM-04 misst Dorf/Karte/Quest-Board | Lead Dev: soll Level 1 am 11.12. einen sichtbaren Kampf zeigen? |
+| L-03 | ~~Mindestschrift-Schwelle offen.~~ **Geschlossen** (Entscheidung New Bot, 08.12.2026 06:52 MEZ): Fließtext ≥ 12 sp (36 Canvas-px), kompakte Labels und Auto-Size-Minimum ≥ 10 sp (30 Canvas-px). Alles darunter ist ein Befund, der vor Freitag behoben wird (7.1, TX-01, TX-10) | Erwartete Befunde an den Stellen in 7.1 | New Bot/Design: Behebung vor Fr 11.12. |
+| L-04 | Keine Kampfansicht (V-06): Level-1-Kampf nur als Ergebnisfenster; „FPS im Kampf“ nicht messbar | KA-11 prüft nur Ergebnis; SM-04 misst Dorf/Karte/Quest-Board | **NB-17-Fixrunde** (Entscheidung New Bot, 08.12.2026 06:52 MEZ): Kampfansicht/Level 1. Testfall KA-11 bleibt unverändert |
 | L-05 | Held aufwerten steht in `PLAN_SPIELBAR.md`, ist aber nach Level 1 nicht möglich (20 XP, Stufe 2 kostet 80 XP + 60 Gold, `hero_levels.csv`) | Nicht Teil des Kernablaufs; nur Fenster FW-09 | Fabian/New Bot: Soll-Ablauf klären |
 | L-06 | Niederlage-Fenster lässt sich im Release nicht gezielt erzeugen | FW-14 Niederlage evtl. `n.p.` | Lead Dev: Testweg (Debug-Build/Level mit zu hoher Macht) |
 | L-07 | Epochenübergang (F17) erst nach Epoche 1 erreichbar | FW-17 `n.p.`, falls Epoche 1 nicht durchspielbar | Entfällt, wenn Auftrag „nur Level 1“ gilt |
@@ -477,13 +536,14 @@ Ablage der Belege: `abnahme_2026-12-11/<Gerät>/<ID>_<laufende Nr>.png|mp4|txt`.
 | L-12 | Keine Vorlagenbilder für F01, F05, F10, F12, F13, F17, F18 und den Zustand „Wiederholung“; die 13 Bilder liegen nur auf der Box (`/workspace/codex_jobs/spielbar/p2/out/`), nicht im Repo (Anhang B) | Punkt F (Stil D2) dort nur gegen Palette und Regeln prüfbar | Design: Vorlagen ergänzen oder Prüfregel akzeptieren |
 | L-13 | Gerät C (physisches 3-GB-Gerät) nicht benannt/verfügbar | KA-05 (15 s) und SM-04/08 nur dort messbar | Fabian: Gerät benennen |
 | L-14 | Der Branch ändert sich weiter (`22b1e30` kam am 08.12. 06:44 MEZ). Fundstellen sind auf `22b1e30` geprüft | Zeilennummern und evtl. Verhalten können bis 11.12. abweichen | Vor dem Test `git diff 22b1e30..<neuer Stand>` prüfen; betroffene Testfälle neu lesen |
-| L-15 | Das Startbild nutzt Sprites mit Präfix `hud_c_` (FW-02, `StartScreenView.cs:145,156,232,294,309`) und `InfoInk`; `GUELTIG.md` streicht das HUD v5 (`hud_c_`) | Optik des Startbilds nicht D2-konform möglich | Design: bewusste Ausnahme oder Fix |
+| L-15 | Das Startbild nutzt Sprites mit Präfix `hud_c_` (FW-02, `StartScreenView.cs:145,156,232,294,309`) und `InfoInk`; `GUELTIG.md` streicht das HUD v5 (`hud_c_`) | Optik des Startbilds nicht D2-konform möglich | **NB-17-Fixrunde** (Entscheidung New Bot, 08.12.2026 06:52 MEZ): `hud_c_`-Sprites im Startbild. Testfall FW-02 bleibt unverändert |
 | L-16 | Altersabfrage: „18 oder älter“ ist optisch Primärknopf, GDD C.2.3 verlangt neutrale Abfrage | FW-03 nur als Beobachtung | Law/Design (nicht QA) |
 | L-17 | Android-Zurück als Escape: Der Code liest Escape. Dass die Android-Geste so ankommt, ist eine Annahme (AZ-01) | Gilt für alle AZ-Fälle | Wird in AZ-01 am Gerät bewiesen |
-| L-18 | Lagerkappe: Nahrung ist nach q05 rechnerisch über der Kappe 1000 (Anhang A); Verhalten ist nicht dokumentiert | KA-09: Wert ablesen | Lead Dev: Kappung Soll bestätigen |
+| L-18 | Lagerkappe: Nahrung ist nach q05 rechnerisch über der Kappe 1000 (Anhang A); Verhalten ist nicht dokumentiert | KA-09: Wert ablesen | **NB-17-Fixrunde** (Entscheidung New Bot, 08.12.2026 06:52 MEZ): Nahrung über der Lagerkappe. Testfall KA-09 bleibt unverändert |
 | L-19 | `buildings.csv` hat Spalten `base_cost_*`, die der Import **nicht liest** (`CsvImporter.cs:789`); echte Kosten stehen in `building_levels.csv`. Abweichende Werte (Steinbruch 40/60 gegen 15/25) | Plan nutzt nur `building_levels.csv`; die Spalten sind ein Verwechslungsrisiko | Lead Dev/Balancing: bereinigen oder dokumentieren |
-| L-20 | Zurück im Dorf (AZ-05): kein Beenden-Dialog definiert, Auftragserwartung nicht im Code | Befund-Eintrag, Soll offen | Fabian/Design: Beenden-Dialog gewünscht? |
+| L-20 | ~~Zurück im Dorf (AZ-05): kein Beenden-Dialog definiert.~~ **Geschlossen** (Entscheidung New Bot, 08.12.2026 06:52 MEZ): Ein Beenden-Dialog im D2-Stil wird fürs Spielbare gebaut. Erwartung: Zurück im Dorf öffnet ihn (AZ-05, AZ-21 bis AZ-23) | Im gelesenen Stand `22b1e30` fehlt der Dialog noch | Umsetzung fürs Spielbare; Fundstelle im Code nach dem Bau nachtragen |
 | L-21 | Gilde, Inventar, Post, Mehr, Shop (ab Feuer 6), Wettkampf, Events führen nur zu „folgt bald“-Meldungen; sichtbare Knöpfe ohne Funktion | Nach Fabians Regel sichtbar = Befund-Kandidat; Entscheidung steht aus | Fabian: bleiben sie in der APK am 11.12.? |
+| L-22 | Der geplante Beenden-Dialog (Abschnitt 6) ist in der Fenster-Zählung „Soll 18“ (F01 bis F18) nicht enthalten; er ist im gelesenen Code noch nicht vorhanden | Wird er als eigenes Fenster gezählt, wären es 19. Ob er in die Fenster-Zählung gehört, ist nicht entschieden; bis dahin bleibt das Soll 18 und der Dialog wird in AZ-05, AZ-21 bis AZ-23 geprüft | New Bot |
 
 ## 13. Selbstprüfung (vor Ablage)
 
@@ -491,13 +551,13 @@ Geprüft am Dokument selbst (Skript beim Zusammenbau, Stand der Ablage):
 
 | Prüfung | Ergebnis |
 |---|---|
-| Testfälle gesamt | 89: Testumgebung 5, Kernablauf 16, Fenster 19, Dock-Tabs 9, Android-Zurück 20, Texte lesbar 9, Smoke und Stabilität 11 |
+| Testfälle gesamt | 93: Testumgebung 5, Kernablauf 16, Fenster 19, Dock-Tabs 9, Android-Zurück 23, Texte lesbar 10, Smoke und Stabilität 11 (Anpassung 08.12. nach Entscheidung New Bot 06:52 MEZ: neu AZ-21, AZ-22, AZ-23, TX-10) |
 | Jedes erreichbare Fenster F01 bis F18 hat einen Fenster-Testfall (FW-01 bis FW-18) | ja |
 | N1 bis N6 sind in einem Testfall (FW-19) gegengeprüft | ja |
 | Jeder Kern-, Dock-, Zurück-, Text- und Smoke-Fall nennt ein Kriterium mit Zahl oder messbarem Zustand (mindestens eine Zahl im Kriterium) | Ohne Zahl; diese sind reine Zustandskriterien (sichtbar/nicht sichtbar, „1× Zurück“), nicht Zahlen: DT-07, AZ-02, AZ-13, AZ-17, AZ-20, TX-07, SM-10 |
-| Stellen mit „ablesen“ (Wert aus dem Build, bewusst kein Sollwert erfunden) | 15 |
+| Stellen mit „ablesen“ (Wert aus dem Build, bewusst kein Sollwert erfunden) | 16 |
 
-**Zahlen ohne Quelle:** keine absichtlich. Jede Zahl steht mit Datei, GDD-Kapitel, Auftragsvorgabe oder dem Hinweis „QA-Annahme“ da. QA-Annahmen sind: Frame-Zeit-Grenze 33,3 ms als Umsetzung von 30 fps (Umrechnung, nicht neu), Bildrate in Dorf/Karte statt „im Kampf“, Netzlos-Erwartung (SM-11), die 30 % für Wiederholung außer Nahrung und Kristallen, die Messunsicherheit der Videomessung (± 1 Bild = 16,7 ms bei 60 Bildern/s) und die Aufnahme mit `screenrecord`. Auftragsvorgaben ohne Dateiquelle: 30 s Ladegrenze, < 300 ms Dock, ≥ 12 sp, ≥ 4,5 : 1.
+**Zahlen ohne Quelle:** keine absichtlich. Jede Zahl steht mit Datei, GDD-Kapitel, Auftragsvorgabe oder dem Hinweis „QA-Annahme“ da. QA-Annahmen sind: Frame-Zeit-Grenze 33,3 ms als Umsetzung von 30 fps (Umrechnung, nicht neu), Bildrate in Dorf/Karte statt „im Kampf“, Netzlos-Erwartung (SM-11), die 30 % für Wiederholung außer Nahrung und Kristallen, die Messunsicherheit der Videomessung (± 1 Bild = 16,7 ms bei 60 Bildern/s) und die Aufnahme mit `screenrecord`. Vorgaben ohne Dateiquelle: 30 s Ladegrenze, < 300 ms Dock, ≥ 12 sp, ≥ 4,5 : 1 (Auftrag) sowie ≥ 10 sp für kompakte Labels und Auto-Size-Minimum und die APK-Quelle (Entscheidungen New Bot, 08.12.2026 06:52 MEZ). QA-Festlegung: die Zuordnung eines Textes zu „Fließtext“ oder „kompaktes Label“ (Abschnitt 7).
 
 **Nicht messbar und deshalb offen:** FPS im Kampf (keine Kampfansicht), Niederlage-Fenster, Epochenübergang, Held aufwerten, Schriftstufen, Gerät C (siehe Abschnitt 12).
 
@@ -574,16 +634,16 @@ Text-Pixel in der Mitte eines dicken Buchstabenstrichs wählen (nicht am Rand, w
 
 | Nr | Erwartung | Testfall |
 |---|---|---|
-| E-01 | Zurück im Dorf: kein Verhalten definiert, kein Beenden-Dialog | AZ-05 |
-| E-02 | Zurück in der Aufstellungsvorschau landet im Dorf, nicht auf der Karte | AZ-13 |
+| E-01 | Zurück im Dorf: im gelesenen Code kein Beenden-Dialog. Die Erwartung ist jetzt der Dialog (Entscheidung New Bot, 08.12. 06:52 MEZ); fehlt er in der APK, ist das ein Befund | AZ-05, AZ-21 bis AZ-23 |
+| E-02 | Zurück in der Aufstellungsvorschau landet im Dorf, nicht auf der Karte. NB-17-Fixrunde (New Bot, 08.12. 06:52 MEZ) | AZ-13 |
 | E-03 | Zurück im Quest-Detail schließt das ganze Board, der Pfeil nur das Detail | AZ-16 |
-| E-04 | Texte unter 36 Canvas-px (Quest-Tab-Labels, Auto-Size-Texte) | TX-01 |
-| E-05 | Startbild und Info-Panel mit `hud_c_`-Sprites und eigener Farbe | FW-02 |
+| E-04 | Texte unter den harten Schwellen (Fließtext 36 px, kompakte Labels und Auto-Size-Minimum 30 px): Stellen in 7.1, z. B. Auto-Size-Minima 8 bis 20 | TX-01, TX-10 |
+| E-05 | Startbild und Info-Panel mit `hud_c_`-Sprites und eigener Farbe. NB-17-Fixrunde (New Bot, 08.12. 06:52 MEZ) | FW-02 |
 | E-06 | Lager-Fenster ohne X-Knopf | FW-05 |
 | E-07 | Quest-Board öffnet auf Tab „Haupt“ (leer), aktive Quest liegt unter „Tutorial“ | KA-08, FW-15 |
 | E-08 | Armee-Reiter „Truppen/Aufstellung/Konter“ nur als Strings, nicht gebaut | FW-10 |
-| E-09 | Nahrung nach q05 über der Kappe 1000 | KA-09 |
-| E-10 | Keine Kampfansicht | KA-11 |
+| E-09 | Nahrung nach q05 über der Kappe 1000. NB-17-Fixrunde (New Bot, 08.12. 06:52 MEZ) | KA-09 |
+| E-10 | Keine Kampfansicht. NB-17-Fixrunde (New Bot, 08.12. 06:52 MEZ) | KA-11 |
 | E-11 | Sieben „folgt bald“-Funktionen sichtbar | FW-18, L-21 |
 | E-12 | Seiten werden nach dem Dorf verteilt gebaut (P4i): erster Wechsel kann länger dauern | DT-09 |
 
@@ -604,3 +664,5 @@ adb shell getprop ro.build.version.release & adb shell getprop ro.build.version.
 ---
 
 **Kostenzeile:** 0 € (kein Codex, kein Unity, nur Lesen und Schreiben auf der Box) · Beginn Di 08.12.2026 06:31 MEZ · Ende Di 08.12.2026 06:51 MEZ (Fertigstellung des Plans bis zum Commit).
+
+**Kostenzeile (Anpassung nach Entscheidung New Bot 08.12. 06:52 MEZ):** 0 € (kein Codex, kein Unity, nur Lesen und Schreiben auf der Box) · Beginn Di 08.12.2026 06:55 MEZ · Ende Di 08.12.2026 06:58 MEZ (Fertigstellung der Anpassung bis zum Commit).
