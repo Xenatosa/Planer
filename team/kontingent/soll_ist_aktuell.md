@@ -1,39 +1,38 @@
 # Kontingent Soll/Ist – aktueller Stand
 
-**Stand:** Do 17.12.2026 08:01 Europe/Berlin · Epochen Kontingent (Vollmessung 8 Uhr)
+**Stand:** Do 17.12.2026 12:06 Europe/Berlin · Epochen Kontingent (Vollmessung 12 Uhr)
 **Maßstab Grok:** Obergrenze = min(14 % × angefangene Kalendertage seit Reset, 75 % bis So 22:00, danach 100 %) laut `REGELN_2026-12-10.md`. Abstand = Ist − Obergrenze.
-**Maßstab Codex/agy:** Soll linear = verstrichene Zykluszeit / Zykluslänge. Grok-Zyklus seit Reset Do 10.12.2026 09:43.
+**Maßstab Codex/agy:** Soll linear = verstrichene Zykluszeit / Zykluslänge. Grok-Zyklus neu seit Reset Do 17.12.2026 09:43.
 
 | Kontingent | Zyklus | verstrichen | Zykluslänge | Obergrenze / Soll | Ist | Abstand | Restzeit bis Reset |
 |---|---|---|---|---|---|---|---|
-| Grok-Bot-Plan (Woche) | Do 10.12. 09:43 → Do 17.12. 09:43 | 166,3 h | 168 h | 100 % (Obergrenze, Do bis 09:43) | 64,3 % | −35,7 Pp | 1,7 h |
-| Codex 5-h-Fenster | letzter Eintrag 16.12. 20:24, Fenster bis Do 17.12. 00:00 | – | 5 h | – | aktuell nicht messbar (letzter Eintrag 7,0 % vor Fenster-Reset) | – | – |
-| Codex Woche | Mi 16.12. 07:00 → Mi 23.12. 07:00 | 25,0 h | 168 h | 14,9 % (linear) | 5,0 % | −9,9 Pp | 143,0 h |
-| agy Woche (Gemini 4 Hydrogen) | angezeigter Reset Do 24.12. 08:00, wandert mit der Abfrage | nicht bestimmbar | 168 h | nicht bestimmbar | 0 % | – | angezeigt ca. 7 Tage |
+| Grok-Bot-Plan (Woche) | Do 17.12. 09:43 → Do 24.12. 09:43 | 2,4 h | 168 h | 14 % (Obergrenze, 1. Kalendertag) | 6,3 % | −7,7 Pp | 165,6 h |
+| Codex 5-h-Fenster | bis Do 17.12. 13:08 | ca. 4,0 h | 5 h | – | 69,0 % | – | 1,0 h |
+| Codex Woche | Mi 16.12. 07:00 → Mi 23.12. 07:00 | 29,1 h | 168 h | 17,3 % (linear) | 15,0 % | −2,3 Pp | 138,9 h |
+| agy Woche (Gemini 4 Hydrogen) | angezeigter Reset Do 24.12. 12:05, wandert mit der Abfrage | nicht bestimmbar | 168 h | nicht bestimmbar | 0 % | – | angezeigt ca. 7 Tage |
 
 ## Grok-Tagesbudget
-- Tagesstart laut `grok_tagesstart.txt`: 64,1 % (17.12., Datei 00:12).
-- Tagesverbrauch: 64,3 % − 64,1 % = **0,2 Pp von 14 Pp** → **im Tagesbudget**, noch 13,8 Pp bis zur Grenze. Kein Sparbetrieb.
-- Stundenwert 07:38: 64,3 % → bis 08:01 +0,0 Pp.
-- Seit 16.12. 20:04 (60,5 %) → 08:01 (64,3 %): +3,8 Pp in ca. 12,0 h ≈ **0,32 Pp/h** (über Nacht, größtenteils vor Mitternacht: Tagesstart 00:12 lag schon bei 64,1 %).
-- Tempo seit Tagesstart 00:12 (64,1 %) → 08:01 (64,3 %): +0,2 Pp in ca. 7,8 h ≈ **0,03 Pp/h**.
-- Hochrechnung Tagesbudget 14 Pp (Rest 13,8 Pp): beim heutigen Tempo (ca. 0,03 Pp/h) weit nach dem Reset Do 17.12. 09:43; auch beim Nachttempo (ca. 0,32 Pp/h) erst in ca. 43 h.
-- Hochrechnung 75 % (Rest 10,7 Pp): bei beiden Tempi nach dem Reset Do 17.12. 09:43.
-- Regel 6: 50 % bereits am Di 15.12. erreicht (vor Samstag 00:00), Stand jetzt 64,3 %. 90 % nicht erreicht.
+- Tagesstart laut `grok_tagesstart.txt`: 0,0 % (17.12., Datei 10:10, nach dem Wochen-Reset 09:43).
+- Tagesverbrauch: 6,3 % − 0,0 % = **6,3 Pp von 14 Pp** → **im Tagesbudget**, noch 7,7 Pp bis zur Grenze. Kein Sparbetrieb.
+- Stundenwert 11:40: 5,6 % → bis 12:06 +0,7 Pp in ca. 0,43 h ≈ **1,6 Pp/h**.
+- Seit Reset 09:43 (0 %) → 12:06 (6,3 %): +6,3 Pp in ca. 2,4 h ≈ **2,6 Pp/h**.
+- **Hochrechnung Tagesbudget 14 Pp** (Rest 7,7 Pp): bei ca. 2,6 Pp/h etwa **15:00**, beim Tempo seit 11:40 (ca. 1,6 Pp/h) etwa **16:50**. Danach Sparbetrieb bis Fr 18.12. 07:00.
+- Hochrechnung 75 % (Rest 68,7 Pp): beim aktuellen Tempo frühestens Fr 18.12. nachmittags, nicht nah.
+- Regel 6: 50 % vor Samstag 00:00 nicht erreicht (6,3 %). 90 % nicht erreicht.
 
 ## Bewertung
-- **Grok-Plan:** 64,3 % ≤ Obergrenze 100 % → **im Rahmen**, Abstand −35,7 Pp.
-- Tagesbudget: 0,2 von 14 Pp verbraucht. Keine nahe Grenze.
-- Aufteilung nach Bot diese Woche (Anteile am Grok-Bot-Verbrauch): New Bot 22 %, Epochen Kritiker 19 %, Epochen Arbeitsliste 16 %, Epochen Game Designer 9 %, Epochen Aufseher 6 %, übrige Bots 28 %.
-- Routinen: „Kontingent-Messung 4x täglich“ 3 % (≈ 28 Läufe/Woche), „Archiv-Runde team (alle 6 h)“ 2 % (≈ 21/Woche), „Grok-Verbrauch stündlich prüfen“ 1 % (≈ 238/Woche), „Araor online für Freitag-APK“ 1 % (≈ 112/Woche), „Unabhängige Kontingent-Kontrolle“ 1 % (≈ 21/Woche), übrige Routinen 2 %. Nicht aus Routinen: 90 %.
-- Regel 3: kein laufender `codex exec`-Prozess → kein Verstoß (Grenze 3, nur 07–22 Uhr). Messung um 08:01, innerhalb 07–22 Uhr.
-- Regel 5 Archiv: „Archiv-Runde team (alle 6 h)“ mit 2 % und ca. 21 Läufen/Woche. Ein 6-h-Takt sind ca. 28 Läufe/Woche. Nicht deutlich häufiger → kein Verstoß feststellbar.
-- **Codex 5-h-Fenster:** aktueller Stand nicht messbar. Der neueste Eintrag (16.12. 20:24) zeigt 7,0 % in einem Fenster, das am 17.12. 00:00 endete; seitdem gab es keine Codex-Sitzung. Kein Hinweis auf Volllaufen.
-- **Codex Woche:** 5,0 %, 9,9 Pp unter linear 14,9 %. Reset Mi 23.12. 07:00.
-- **agy:** 0 % verbraucht (100 % übrig). Angezeigter Reset Do 24.12. 08:00; der Zeitpunkt liegt etwa 7 Tage nach der Abfrage, daher kein festes lineares Soll.
+- **Grok-Plan:** 6,3 % ≤ Obergrenze 14 % → **im Rahmen**, Abstand −7,7 Pp.
+- **Warnung:** Das Tagesbudget von 14 Pp könnte heute Nachmittag (ca. 15:00–16:50) erreicht werden, wenn das Tempo so bleibt.
+- Aufteilung nach Bot diese Woche (Anteile am Grok-Bot-Verbrauch): New Bot 43 %, Epochen Game Designer 28 %, Epochen Kritiker 12 %, Epochen Kontingent 9 %, Epochen Aufseher 2 %, übrige Bots 6 %. Größte Verbraucher: New Bot, Epochen Game Designer, Epochen Kritiker.
+- Routinen: „Grok-Verbrauch stündlich prüfen“ 7 %, „Kontingent-Messung 4x täglich“ < 1 %, nicht aus Routinen 93 %.
+- Regel 3: 3 laufende Codex-Jobs (skins_dorfkarte/j21b seit 11:26, GDD v180_phase2 seit 11:57, original_abgleich/jF2 resume seit 12:05), Messung 12:06 innerhalb 07–22 Uhr → an der Grenze von 3, kein Verstoß. Wer welchen Job gestartet hat, ist aus den Prozessen nicht ablesbar.
+- Regel 5 Archiv: „Archiv-Runde team (alle 6 h)“ erscheint in der Aufteilung nach Routine dieser Woche nicht → nicht feststellbar, kein Verstoß erkennbar.
+- **Codex 5-h-Fenster:** 69,0 %, Reset 13:08. Tempo ≈ 13,8 Pp/h (letzte ca. 1,1 h) bis ≈ 17,4 Pp/h (seit Fensterbeginn). Hochrechnung zum Reset ca. 83–87 % → **droht nicht vollzulaufen**.
+- **Codex Woche:** 15,0 %, 2,3 Pp unter linear 17,3 %. Reset Mi 23.12. 07:00.
+- **agy:** 0 % verbraucht (100 % übrig). Angezeigter Reset Do 24.12. 12:05; wandert mit der Abfrage, daher kein festes lineares Soll.
 
 ## Nicht messbar
-- **Codex 5-h-Fenster aktuell:** seit dem Fenster-Reset 17.12. 00:00 kein neuer `rate_limits`-Eintrag. Fehlt: eine Codex-Sitzung nach 00:00 oder eine andere Abfrage des aktuellen Fensters.
 - **agy Bildkontingent:** CLI zeigt nur `gemini-weekly`. Fehlt: eigene Anzeige für das Bildkontingent.
 - **agy lineares Soll:** angezeigter Reset wandert mit der Abfrage, solange nichts verbraucht ist. Fehlt: ein fester Zyklusbeginn.
+- **Archiv-Takt:** Archiv-Routine in der Aufteilung dieser Woche nicht aufgeführt. Fehlt: Laufzahl der Archiv-Routine.
 - **Bezahlte APIs:** nur Log-/Skriptstände, kein Live-Zähler.
