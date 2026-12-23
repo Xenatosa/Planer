@@ -14,6 +14,13 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Berlin")
 TAGESBUDGET = 14.0
+# Bis Reset 24.12.2026 09:43 bremst das Tagesbudget nicht (Fabian 24.12. 00:26 über New Bot).
+TAGESBUDGET_PAUSE_BIS = dt.datetime(2026, 12, 24, 9, 43, tzinfo=ZoneInfo("Europe/Berlin"))
+# Nachtgrenze 07–22 aufgehoben (Fabian 24.12. 00:26: „DU LÄSST JETZT ALLES LAUFEN“).
+NACHTREGEL_AKTIV = False
+# Vor dem Reset melden, wenn noch viel ungenutzt ist: letzte 24 h und mindestens 20 Pp offen, einmal je Zyklus.
+UNGENUTZT_FENSTER_H = 24.0
+UNGENUTZT_MIN_PP = 20.0
 LOCK = "/tmp/codex_start.lock"
 LOCK_DAUERHAFT_S = 120  # Lock länger als 2 min gehalten = dauerhaft
 RESET_WD, RESET_H, RESET_M = 3, 9, 43  # Donnerstag 09:43
@@ -225,9 +232,10 @@ def main():
     t3 = top3_text(top3)
 
     # b) Stundenplan
+    tagesbudget_aktiv = now >= TAGESBUDGET_PAUSE_BIS
     soll = stundenplan(now)
     abstand = tagesverbrauch - soll
-    if abstand > 2.0:
+    if tagesbudget_aktiv and abstand > 2.0:
         melden = False
         if "b" not in heute_state:
             melden = True
@@ -247,17 +255,17 @@ def main():
             heute_state["b_abstand"] = round(abstand, 2)
 
     # w10
-    if tagesverbrauch >= 10.0 and "w10" not in heute_state:
+    if tagesbudget_aktiv and tagesverbrauch >= 10.0 and "w10" not in heute_state:
         out.append(f"AN:newbot|Frühwarnung: Tagesverbrauch {d(tagesverbrauch)} von 14 Pp (Stand {now:%H:%M}). Größte Verbraucher: {t3} – bitte Inhaltsarbeit auf Codex legen.")
         heute_state["w10"] = now.isoformat()
 
     # s12
-    if tagesverbrauch >= 12.0 and "s12" not in heute_state:
+    if tagesbudget_aktiv and tagesverbrauch >= 12.0 and "s12" not in heute_state:
         out.append(f"AN:top3|Top-3 ({t3}): Stopp (Epochen Kontingent, Anweisung New Bot): Tagesbudget fast erreicht, keine weitere Grok-Arbeit bis morgen 07:00, Inhaltsarbeit auf Codex legen.")
         heute_state["s12"] = now.isoformat()
 
     # a14
-    if tagesverbrauch >= 14.0 and "a14" not in heute_state:
+    if tagesbudget_aktiv and tagesverbrauch >= 14.0 and "a14" not in heute_state:
         txt = f"Tagesbudget erreicht (Tagesverbrauch {d(tagesverbrauch)} Pp), Sparbetrieb bis morgen 07:00."
         out.append(f"AN:newbot|{txt} Größte Verbraucher: {t3}.")
         out.append(f"AN:top3|Top-3 ({t3}): {txt} Nur Dringendes und Fabians direkte Aufträge, Inhaltsarbeit auf Codex legen.")
@@ -283,6 +291,15 @@ def main():
         out.append(f"AN:newbot|Grok-Woche bei {d(aktuell)} % (Schwelle 90 %). Größte Verbraucher: {t3}.")
         schw_neu.append("d90")
 
+    # u) Viel Kontingent ungenutzt vor dem Reset
+    naechster_reset = last_reset(now) + dt.timedelta(days=7)
+    rest_h = (naechster_reset - now).total_seconds() / 3600.0
+    offen = 100.0 - aktuell
+    zyklus = last_reset(now).isoformat(timespec="minutes")
+    if 0 < rest_h <= UNGENUTZT_FENSTER_H and offen >= UNGENUTZT_MIN_PP and state.get("ungenutzt_zyklus") != zyklus:
+        out.append(f"AN:newbot|Vor dem Reset noch viel ungenutzt: Grok {d(aktuell)} % verbraucht, {d(offen)} % offen. Reset {naechster_reset:%d.%m. %H:%M} (in {d(rest_h)} h). Größte Verbraucher: {t3}.")
+        state["ungenutzt_zyklus"] = zyklus
+
     # t) Top-3
     alt = state.get("top3")
     if alt is not None and namen and namen != alt:
@@ -307,7 +324,7 @@ def main():
                     vorher = sum(1 for o in jobs if o["pid"] != j["pid"] and dt.datetime.fromisoformat(o["start"]) < st)
                     if vorher >= 3:
                         out.append(f"AN:newbot|Codex-Verstoß: Job {job_name(j)} (PID {j['pid']}) startete {st:%H:%M}, während schon {vorher} Jobs liefen. Ordner {j['cwd']}; Starter-Hinweis (Elternprozess): {j['parent'][:150]}")
-                if now.hour >= 22 or now.hour < 7:
+                if NACHTREGEL_AKTIV and (now.hour >= 22 or now.hour < 7):
                     nacht_key = (now.date() if now.hour >= 22 else now.date() - dt.timedelta(days=1)).isoformat()
                     key = f"{nacht_key}:{j['pid']}:{j['start']}"
                     if key not in nachtl:
