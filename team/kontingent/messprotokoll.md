@@ -377,3 +377,10 @@ Eine Zeile je Kontingent und Messung. Lücke = Ist − Soll (negativ = hinter de
 | 22.12.2026 20:07 | agy Bildkontingent | nicht messbar | – | – | – | agy-abo zeigt kein Bild-Bucket |
 | 22.12.2026 20:07 | Bezahlte API Nano Banana | 28,13 $ geschätzt gesamt, davon lfd. Monat 0,27 $ (398 Zeilen, Datei Stand 22.12. 15:10) | – | – | – | /workspace/tools/nanobanana/kosten.csv; Restguthaben nicht lokal ablesbar |
 | 22.12.2026 20:07 | Bezahlte API ElevenLabs | letzter Log-Stand 12.788 / 263.515 Credits (Log Stand 22.12. 15:12), kein Live-Stand | – | – | – | team/sound/kosten_log.md |
+| 23.12.2026 08:01 | Grok-Bot-Plan (Wochenlimit, mit anderen Apps geteilt) | 44,8 % | 98 % (min(14 % × 7 Tage seit Reset Do 17.12. 09:43, 100 %)) | −53,2 | Do 24.12. 09:43 | Tagesstart 42,5 % → Tagesverbrauch 2,3 von 14 Pp; Tempo seit Reset 0,31 Pp/h, seit 22.12.2026 20:07 0,29 Pp/h; Bots: Epochen Kritiker 19 %, Epochen Game Designer 18 %, New Bot 18 %, Epochen Art Umgebung 8 %, Epochen Arbeitsliste 7 %, Other bots 30 %; 21 Archiv-Läufe/Woche (6-h-Takt = 28); Regel 3: 4 codex-exec |
+| 23.12.2026 08:01 | Codex 5-h-Fenster | 9,0 % | – | – | Mi 23.12. 12:07 | letzter rate_limits-Eintrag 23.12.2026 08:01 (rollout-2026-12-23T07-45-50-01a2a1a6-25e6-7163-90d2-1f043272594d.jsonl) |
+| 23.12.2026 08:01 | Codex Wochenfenster | 23,0 % | 28,4 % (linear) | −5,4 | Mo 28.12. 08:17 | letzter rate_limits-Eintrag 23.12.2026 08:01 (rollout-2026-12-23T07-45-50-01a2a1a6-25e6-7163-90d2-1f043272594d.jsonl) |
+| 23.12.2026 08:01 | agy / Antigravity Woche | nicht messbar (Expecting value: line 1 column 1 (char 0)) | nicht bestimmbar | – | angezeigt, wandert mit Abfrage | agy-abo usage --json |
+| 23.12.2026 08:01 | agy Bildkontingent | nicht messbar | – | – | – | agy-abo zeigt kein Bild-Bucket |
+| 23.12.2026 08:01 | Bezahlte API Nano Banana | 28,13 $ geschätzt gesamt, davon lfd. Monat 0,27 $ (398 Zeilen, Datei Stand 22.12. 15:10) | – | – | – | /workspace/tools/nanobanana/kosten.csv; Restguthaben nicht lokal ablesbar |
+| 23.12.2026 08:01 | Bezahlte API ElevenLabs | letzter Log-Stand 12.788 / 263.515 Credits (Log Stand 22.12. 15:12), kein Live-Stand | – | – | – | team/sound/kosten_log.md |
