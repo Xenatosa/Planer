@@ -259,16 +259,17 @@ def main():
         out.append(f"AN:newbot|Frühwarnung: Tagesverbrauch {d(tagesverbrauch)} von 14 Pp (Stand {now:%H:%M}). Größte Verbraucher: {t3} – bitte Inhaltsarbeit auf Codex legen.")
         heute_state["w10"] = now.isoformat()
 
-    # s12
+    # s12: nur an New Bot, kein direkter Stopp (New Bot 29.12.2026 14:14)
     if tagesbudget_aktiv and tagesverbrauch >= 12.0 and "s12" not in heute_state:
-        out.append(f"AN:top3|Top-3 ({t3}): Stopp (Epochen Kontingent, Anweisung New Bot): Tagesbudget fast erreicht, keine weitere Grok-Arbeit bis morgen 07:00, Inhaltsarbeit auf Codex legen.")
+        if tagesverbrauch < TAGESBUDGET:
+            out.append(f"AN:newbot|Tagesbudget fast erreicht: Tagesverbrauch {d(tagesverbrauch)} von 14 Pp (Stand {now:%H:%M}). Größte Verbraucher: {t3} – bitte Inhaltsarbeit auf Codex legen.")
         heute_state["s12"] = now.isoformat()
 
     # a14
     if tagesbudget_aktiv and tagesverbrauch >= 14.0 and "a14" not in heute_state:
         txt = f"Tagesbudget erreicht (Tagesverbrauch {d(tagesverbrauch)} Pp), Sparbetrieb bis morgen 07:00."
         out.append(f"AN:newbot|{txt} Größte Verbraucher: {t3}.")
-        out.append(f"AN:top3|Top-3 ({t3}): {txt} Nur Dringendes und Fabians direkte Aufträge, Inhaltsarbeit auf Codex legen.")
+        out.append(f"AN:top3|Top-3 ({t3}): {txt} Nur Dringendes und Fabians direkte Aufträge, Inhaltsarbeit auf Codex legen. Die Umsetzung der freigegebenen Bildschirme (FR-015) läuft weiter (New Bot 29.12.).")
         heute_state["a14"] = now.isoformat()
 
     # c) Wochen-Obergrenze
