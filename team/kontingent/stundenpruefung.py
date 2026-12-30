@@ -14,8 +14,8 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Berlin")
 TAGESBUDGET = 14.0
-# Bis Reset 24.12.2026 09:43 bremst das Tagesbudget nicht (Fabian 24.12. 00:26 über New Bot).
-TAGESBUDGET_PAUSE_BIS = dt.datetime(2026, 12, 24, 9, 43, tzinfo=ZoneInfo("Europe/Berlin"))
+# Bis Reset 31.12.2026 09:43 bremst das Tagesbudget nicht (Fabian 30.12.2026 10:31 über Grok Bot / New Bot).
+TAGESBUDGET_PAUSE_BIS = dt.datetime(2026, 12, 31, 9, 43, tzinfo=ZoneInfo("Europe/Berlin"))
 # Nachtgrenze 07–22 aufgehoben (Fabian 24.12. 00:26: „DU LÄSST JETZT ALLES LAUFEN“).
 NACHTREGEL_AKTIV = False
 # Vor dem Reset melden, wenn noch viel ungenutzt ist: letzte 24 h und mindestens 20 Pp offen, einmal je Zyklus.
