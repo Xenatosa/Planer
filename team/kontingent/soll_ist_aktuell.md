@@ -1,16 +1,16 @@
 # Kontingent Soll/Ist – aktueller Stand
 
-**Stand:** Mi 30.12. 16:03 Europe/Berlin · Epochen Kontingent (Vollmessung)
+**Stand:** Mi 30.12. 20:01 Europe/Berlin · Epochen Kontingent (Vollmessung)
 **Maßstab Grok:** Obergrenze = min(14 % × angefangene Kalendertage seit Reset, 75 % bis So 22:00, danach 100 %) laut REGELN_2026-12-10.md. Codex linear.
 
 | Kontingent | Ist | Obergrenze / Soll | Abstand | Reset |
 |---|---|---|---|---|
-| Grok-Bot-Plan | 69,6 % | 98 % | −28,4 Pp | Do 31.12. 09:43 |
+| Grok-Bot-Plan | 69,9 % | 98 % | −28,1 Pp | Do 31.12. 09:43 |
 | Codex 5 h | 1,0 % | – | – | Mi 30.12. 20:16 |
-| Codex Woche | 15,0 % | 3,4 % (linear) | +11,6 | Mi 06.01. 10:16 |
+| Codex Woche | 15,0 % | 5,8 % (linear) | +9,2 | Mi 06.01. 10:16 |
 | agy Woche | Gemini Models/gemini-weekly: 99,79 % verbraucht (0,21 % übrig) | nicht bestimmbar | – | Di 05.01. 09:03 |
 
-- Grok: Zyklus seit Reset Do 24.12. 09:43. Nutzungsbericht nennt 69,6 %. Tagesstart 54,6 % → Tagesverbrauch 15,0 von 14 Pp (Tageslimit bis Do 31.12. 09:43 ausgesetzt, kein Sparbetrieb).
+- Grok: Zyklus seit Reset Do 24.12. 09:43. Nutzungsbericht nennt 69,9 %. Tagesstart 54,6 % → Tagesverbrauch 15,3 von 14 Pp (Tageslimit bis Do 31.12. 09:43 ausgesetzt, kein Sparbetrieb).
 - Bots diese Woche (Anteile am Grok-Bot-Verbrauch, UTC): New Bot 40 %, Epochen Kritiker 17 %, Epochen Art Kritiker 5 %, Epochen Art Director 4 %, Epochen Game Designer 3 %, Other bots 31 %.
 - Routinen: Archiv-Runde team (alle 6 h) 2 % (ca. 21/Woche), Kontingent-Messung 4x täglich 1 % (ca. 28/Woche), Täglicher Producer-Status an New Bot 1 % (ca. 5/Woche), Grok-Verbrauch stündlich prüfen 1 % (ca. 119/Woche), FR-015 Runde 9 abholen <1 %, paused, Other routines 1 %, Not from a routine 94 %.
 - Regel 3: 0 laufende codex-exec-Prozesse (Grenze 3, kein Verstoß). Regel 5: Archiv ca. 21 Läufe/Woche, nicht häufiger als alle 6 h, kein Verstoß.
