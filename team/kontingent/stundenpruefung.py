@@ -19,6 +19,10 @@ TAGESBUDGET_PAUSE_BIS = dt.datetime(2026, 12, 31, 9, 43, tzinfo=ZoneInfo("Europe
 # Nachtgrenze 07–22 aufgehoben (Fabian 24.12. 00:26: „DU LÄSST JETZT ALLES LAUFEN“).
 NACHTREGEL_AKTIV = False
 # Vor dem Reset melden, wenn noch viel ungenutzt ist: letzte 24 h und mindestens 20 Pp offen, einmal je Zyklus.
+# Verlängerter Sparbetrieb bis Reset Do 07.01.2027 09:43 (New Bot 02.01.2027 08:13):
+# Ziel höchstens ca. 7 Pp pro Tag, nur bei Überschreitung warnen.
+SPAR_BIS = dt.datetime(2027, 1, 7, 9, 43, tzinfo=ZoneInfo("Europe/Berlin"))
+SPAR_TAG_PP = 7.0
 UNGENUTZT_FENSTER_H = 24.0
 UNGENUTZT_MIN_PP = 20.0
 LOCK = "/tmp/codex_start.lock"
@@ -231,8 +235,20 @@ def main():
     out = []
     t3 = top3_text(top3)
 
+    # Sparbetrieb bis SPAR_BIS: nur Überschreitungen melden
+    spar = now < SPAR_BIS
+    if spar:
+        if tagesverbrauch > SPAR_TAG_PP and "sp7" not in heute_state:
+            out.append(f"AN:newbot|Sparbetrieb-Ziel überschritten: Tagesverbrauch {d(tagesverbrauch)} Pp, Ziel höchstens {d(SPAR_TAG_PP)} Pp (Stand {now:%H:%M}), Woche {d(aktuell)} %. Größte Verbraucher: {t3}.")
+            heute_state["sp7"] = now.isoformat()
+        so22 = last_reset(now) + dt.timedelta(days=3)
+        so22 = so22.replace(hour=22, minute=0, second=0, microsecond=0)
+        if aktuell >= 75.0 and now < so22 and "sp75" not in state.get("spar_marken", []):
+            out.append(f"AN:newbot|Grok-Woche bei {d(aktuell)} %, Grenze 75 % bis So 22:00 überschritten. Größte Verbraucher: {t3}.")
+            state.setdefault("spar_marken", []).append("sp75")
+
     # b) Stundenplan
-    tagesbudget_aktiv = now >= TAGESBUDGET_PAUSE_BIS
+    tagesbudget_aktiv = now >= TAGESBUDGET_PAUSE_BIS and not spar
     soll = stundenplan(now)
     abstand = tagesverbrauch - soll
     if tagesbudget_aktiv and abstand > 2.0:
@@ -274,7 +290,7 @@ def main():
 
     # c) Wochen-Obergrenze
     og, _ = wochen_obergrenze(now)
-    if aktuell > og + 1e-9 and "c" not in heute_state:
+    if not spar and aktuell > og + 1e-9 and "c" not in heute_state:
         out.append(f"AN:newbot|Überzug Wochen-Obergrenze: Grok {d(aktuell)} % bei Obergrenze {d(og)} % (+{d(aktuell - og)} Pp). Größte Verbraucher: {t3}.")
         heute_state["c"] = now.isoformat()
 
@@ -303,7 +319,7 @@ def main():
 
     # t) Top-3
     alt = state.get("top3")
-    if alt is not None and namen and namen != alt:
+    if not spar and alt is not None and namen and namen != alt:
         out.append(f"AN:newbot|Top-3-Verbraucher geändert: jetzt {t3} (vorher: {', '.join(alt)}).")
     if namen:
         state["top3"] = namen
