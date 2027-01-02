@@ -1,13 +1,13 @@
 # Kontingent Soll/Ist – aktueller Stand
 
-**Stand:** Sa 02.01. 16:02 Europe/Berlin · Epochen Kontingent (Vollmessung)
+**Stand:** Sa 02.01. 20:04 Europe/Berlin · Epochen Kontingent (Vollmessung)
 **Maßstab Grok:** Obergrenze = min(14 % × angefangene Kalendertage seit Reset, 75 % bis So 22:00, danach 100 %) laut REGELN_2026-12-10.md. Codex linear.
 
 | Kontingent | Ist | Obergrenze / Soll | Abstand | Reset |
 |---|---|---|---|---|
 | Grok-Bot-Plan | 55,3 % | 42 % | +13,3 Pp | Do 07.01. 09:43 |
 | Codex 5 h | nicht messbar | – | – | Sa 02.01. 15:58 |
-| Codex Woche | 23,0 % | 22,5 % (linear) | +0,5 | Fr 08.01. 02:10 |
+| Codex Woche | 23,0 % | 24,9 % (linear) | −1,9 | Fr 08.01. 02:10 |
 | agy Woche | Gemini Models/gemini-weekly: 0,00 % verbraucht (100,00 % übrig) | nicht bestimmbar | – | Di 05.01. 09:03 |
 
 - Grok: Zyklus seit Reset Do 31.12. 09:43. Nutzungsbericht nennt 55,3 %. Tagesstart 47,7 % → Tagesverbrauch 7,6 Pp (Sparziel höchstens 7 Pp; allgemeine Tagesgrenze 14 Pp).
